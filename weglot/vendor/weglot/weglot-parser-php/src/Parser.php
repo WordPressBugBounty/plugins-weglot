@@ -21,11 +21,13 @@ use WGSimpleHtmlDom\simple_html_dom;
 use WGSimpleHtmlDom\simple_html_dom_node;
 
 /**
+ * @phpstan-import-type NodeData from DomCheckerProvider
+ *
  * @phpstan-type HtmlTree = array{
  *     type: SourceType::SOURCE_HTML,
  *     source: string,
  *     dom: simple_html_dom,
- *     nodes: array<int, array<string, mixed>>,
+ *     nodes: array<int, NodeData>,
  *     regexes: array<int, array<string, mixed>>,
  * }
  * @phpstan-type JsonTree = array{
@@ -553,7 +555,7 @@ class Parser
      * @param simple_html_dom $dom
      * @param string          $source
      *
-     * @return array{array<int, array<string, mixed>>, array<int, array<string, mixed>>}
+     * @return array{array<int, NodeData>, array<int, array<string, mixed>>}
      *
      * @throws InvalidWordTypeException
      */

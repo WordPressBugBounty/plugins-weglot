@@ -2,6 +2,7 @@
 
 namespace Weglot\Parser\Formatter;
 
+use Weglot\Parser\Check\DomCheckerProvider;
 use Weglot\Parser\Definitions\TranslateEntry;
 
 if (!\function_exists('array_column')) {
@@ -42,6 +43,11 @@ if (!\function_exists('array_column')) {
     }
 }
 
+/**
+ * @phpstan-import-type NodeData from DomCheckerProvider
+ *
+ * @phpstan-extends AbstractFormatter<NodeData>
+ */
 class DomFormatter extends AbstractFormatter
 {
     /**
@@ -68,7 +74,7 @@ class DomFormatter extends AbstractFormatter
     }
 
     /**
-     * @param array<mixed> $nodes
+     * @param array<NodeData> $nodes
      */
     public function handle(array $nodes, &$index): void
     {
@@ -97,11 +103,11 @@ class DomFormatter extends AbstractFormatter
     }
 
     /**
-     * @param array<string, mixed> $details
-     * @param string               $translated
-     * @param array<int, string>   $translatableAttributes
-     * @param array<int, mixed>    $originalWords
-     * @param array<int, mixed>    $translatedWords
+     * @param NodeData           $details
+     * @param string             $translated
+     * @param array<int, string> $translatableAttributes
+     * @param array<int, mixed>  $originalWords
+     * @param array<int, mixed>  $translatedWords
      */
     protected function metaContent(array $details, $translated, $translatableAttributes, $originalWords, $translatedWords): void
     {
@@ -133,9 +139,9 @@ class DomFormatter extends AbstractFormatter
     }
 
     /**
-     * @param array<string, mixed> $details
-     * @param string               $translated
-     * @param int                  $index
+     * @param NodeData $details
+     * @param string   $translated
+     * @param int      $index
      */
     protected function imageSource(array $details, $translated, $index): void
     {

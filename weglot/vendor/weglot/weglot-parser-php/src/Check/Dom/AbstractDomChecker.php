@@ -9,6 +9,9 @@ use Weglot\Parser\Util\Server;
 use Weglot\Parser\Util\Text;
 use WGSimpleHtmlDom\simple_html_dom_node;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 abstract class AbstractDomChecker
 {
     public const DOM = '';
@@ -178,7 +181,7 @@ abstract class AbstractDomChecker
     }
 
     /**
-     * @return list<int|string>
+     * @return array{string, string, int}
      */
     public static function toArray()
     {

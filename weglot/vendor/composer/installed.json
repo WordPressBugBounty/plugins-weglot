@@ -42,17 +42,17 @@
         },
         {
             "name": "jaybizzle/crawler-detect",
-            "version": "v1.4.2",
-            "version_normalized": "1.4.2.0",
+            "version": "v1.4.3",
+            "version_normalized": "1.4.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/JayBizzle/Crawler-Detect.git",
-                "reference": "d4b03a96c1ed0cc9da025018ca4a3e805c56c276"
+                "reference": "1a667c348758a38aa7ab82d596bdc11e2da63002"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/JayBizzle/Crawler-Detect/zipball/d4b03a96c1ed0cc9da025018ca4a3e805c56c276",
-                "reference": "d4b03a96c1ed0cc9da025018ca4a3e805c56c276",
+                "url": "https://api.github.com/repos/JayBizzle/Crawler-Detect/zipball/1a667c348758a38aa7ab82d596bdc11e2da63002",
+                "reference": "1a667c348758a38aa7ab82d596bdc11e2da63002",
                 "shasum": ""
             },
             "require": {
@@ -61,7 +61,8 @@
             "require-dev": {
                 "phpunit/phpunit": "^8.5.52|^9.4"
             },
-            "time": "2026-10-20T18:03:06+00:00",
+            "time": "2026-11-13T19:40:21+00:00",
+            "published-time": "2026-11-13T19:46:05+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -91,7 +92,7 @@
             ],
             "support": {
                 "issues": "https://github.com/JayBizzle/Crawler-Detect/issues",
-                "source": "https://github.com/JayBizzle/Crawler-Detect/tree/v1.4.2"
+                "source": "https://github.com/JayBizzle/Crawler-Detect/tree/v1.4.3"
             },
             "install-path": "../jaybizzle/crawler-detect"
         },
@@ -114,6 +115,7 @@
                 "php": ">=5.3.0"
             },
             "time": "2016-08-06T20:24:11+00:00",
+            "published-time": "2016-08-06T23:00:13+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -166,6 +168,7 @@
                 "php": ">=7.2"
             },
             "time": "2026-09-25T15:50:05+00:00",
+            "published-time": "2026-09-30T10:23:35+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -304,6 +307,7 @@
                 "php": ">=5"
             },
             "time": "2021-02-18T14:47:45+00:00",
+            "published-time": "2021-02-18T14:48:28+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -330,17 +334,17 @@
         },
         {
             "name": "weglot/weglot-parser-php",
-            "version": "0.1.3",
-            "version_normalized": "0.1.3.0",
+            "version": "0.1.5",
+            "version_normalized": "0.1.5.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:weglot/weglot-parser-php.git",
-                "reference": "fc4027ef4cb0213ad72f851ae2e55e35eedfa85c"
+                "reference": "f5aa0e646389f831949e871f04d9ce7c5f14b776"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/weglot/weglot-parser-php/zipball/fc4027ef4cb0213ad72f851ae2e55e35eedfa85c",
-                "reference": "fc4027ef4cb0213ad72f851ae2e55e35eedfa85c",
+                "url": "https://api.github.com/repos/weglot/weglot-parser-php/zipball/f5aa0e646389f831949e871f04d9ce7c5f14b776",
+                "reference": "f5aa0e646389f831949e871f04d9ce7c5f14b776",
                 "shasum": ""
             },
             "require": {
@@ -354,7 +358,7 @@
                 "phpstan/phpstan": "^2.0",
                 "phpunit/phpunit": "^9.6 || ^10.5 || ^11.4"
             },
-            "time": "2026-10-22T06:13:11+00:00",
+            "time": "2026-12-01T12:13:05+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -383,7 +387,7 @@
             ],
             "description": "Standalone DOM parser for Weglot — extracts and applies translatable content without API calls",
             "support": {
-                "source": "https://github.com/weglot/weglot-parser-php/tree/0.1.3",
+                "source": "https://github.com/weglot/weglot-parser-php/tree/0.1.5",
                 "issues": "https://github.com/weglot/weglot-parser-php/issues"
             },
             "install-path": "../weglot/weglot-parser-php"

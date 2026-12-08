@@ -27,10 +27,10 @@ jobs:
     steps:
       # Third-party actions are pinned to a full commit SHA: a moving tag could be
       # repointed at malicious code, a commit hash cannot.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none
@@ -44,7 +44,7 @@ jobs:
           ssh-keyscan github.com >> ~/.ssh/known_hosts
 
       - name: Cache Composer vendor
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: vendor
           key: ${{ runner.os }}-php-${{ matrix.php }}-${{ hashFiles('composer.json') }}
@@ -52,10 +52,14 @@ jobs:
 
       # No composer.lock is committed (PHPUnit 11 would break the PHP 7.4 job),
       # so resolve the highest dependency set compatible with each PHP version.
-      # --prefer-source clones the private simple_html_dom over SSH (deploy key)
-      # instead of hitting the GitHub archive API, which the built-in token can't reach.
+      # The private simple_html_dom is installed from source, cloned over SSH (deploy key),
+      # because the built-in token can't reach its GitHub archive. Every other package
+      # comes as a dist archive: cloning their full git history fills the runner's disk.
       - name: Install dependencies
-        run: composer update --prefer-source --no-interaction --no-progress
+        run: |
+          composer config --global preferred-install.weglot/simplehtmldom source
+          composer config --global 'preferred-install.*' dist
+          composer update --no-interaction --no-progress
 
       - name: Validate PHP style
         run: vendor/bin/php-cs-fixer --dry-run --diff fix

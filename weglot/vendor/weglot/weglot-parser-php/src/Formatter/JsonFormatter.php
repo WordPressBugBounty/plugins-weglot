@@ -7,6 +7,11 @@ use Weglot\Parser\Parser;
 use Weglot\Parser\Util\JsonUtil;
 use Weglot\Parser\Util\SourceType;
 
+/**
+ * @phpstan-import-type JsonTree from Parser
+ *
+ * @phpstan-extends AbstractFormatter<JsonTree>
+ */
 class JsonFormatter extends AbstractFormatter
 {
     /**
@@ -44,7 +49,7 @@ class JsonFormatter extends AbstractFormatter
     }
 
     /**
-     * @param array<mixed> $tree
+     * @param JsonTree $tree
      */
     public function handle(array $tree, &$index): void
     {

@@ -11,6 +11,14 @@ use Weglot\Parser\Util\Text;
 use WGSimpleHtmlDom\simple_html_dom;
 use WGSimpleHtmlDom\simple_html_dom_node;
 
+/**
+ * @phpstan-type NodeData = array{
+ *     node: simple_html_dom_node,
+ *     class: class-string<AbstractDomChecker>,
+ *     property: string,
+ *     attributes?: array<string, mixed>,
+ * }
+ */
 class DomCheckerProvider
 {
     /**
@@ -33,12 +41,43 @@ class DomCheckerProvider
     public const DEFAULT_CHECKERS_NAMESPACE = '\\Weglot\\Parser\\Check\\Dom\\';
 
     /**
+     * Checkers loaded on every provider, in the order they run (alphabetical, as the former directory scan).
+     *
+     * @var array<int, class-string<AbstractDomChecker>>
+     */
+    public const DEFAULT_CHECKERS = [
+        Dom\Button::class,
+        Dom\ExternalLinkHref::class,
+        Dom\IframeSrc::class,
+        Dom\ImageAlt::class,
+        Dom\ImageDataSource::class,
+        Dom\ImageSource::class,
+        Dom\InputButtonDataValue::class,
+        Dom\InputButtonOrderText::class,
+        Dom\InputRadioOrderText::class,
+        Dom\LinkDataContent::class,
+        Dom\LinkDataHover::class,
+        Dom\LinkDataText::class,
+        Dom\LinkDataTitle::class,
+        Dom\LinkDataTooltip::class,
+        Dom\LinkDataValue::class,
+        Dom\LinkHref::class,
+        Dom\LinkTitle::class,
+        Dom\MetaContent::class,
+        Dom\MetaTitleContent::class,
+        Dom\Placeholder::class,
+        Dom\SpanTitle::class,
+        Dom\TdDataTitle::class,
+        Dom\Text::class,
+    ];
+
+    /**
      * @var Parser
      */
     protected $parser;
 
     /**
-     * @var array<int, mixed>
+     * @var array<int, class-string<AbstractDomChecker>>
      */
     protected $checkers = [];
 
@@ -138,7 +177,7 @@ class DomCheckerProvider
     }
 
     /**
-     * @param AbstractDomChecker $checker
+     * @param class-string<AbstractDomChecker> $checker
      *
      * @return $this
      */
@@ -150,7 +189,7 @@ class DomCheckerProvider
     }
 
     /**
-     * @param array<int, mixed> $checkers
+     * @param array<int, class-string<AbstractDomChecker>> $checkers
      *
      * @return $this
      */
@@ -162,7 +201,7 @@ class DomCheckerProvider
     }
 
     /**
-     * @param array<int, mixed> $removeCheckers
+     * @param array<int, class-string<AbstractDomChecker>> $removeCheckers
      *
      * @return $this
      */
@@ -174,7 +213,7 @@ class DomCheckerProvider
     }
 
     /**
-     * @return array<int, mixed>
+     * @return array<int, class-string<AbstractDomChecker>>
      */
     public function getCheckers()
     {
@@ -209,12 +248,11 @@ class DomCheckerProvider
 
     protected function loadDefaultCheckers(): void
     {
-        $files = array_diff(scandir(__DIR__.'/Dom'), ['AbstractDomChecker.php', '..', '.']);
-        $checkers = array_map(static function ($filename) {
-            return self::DEFAULT_CHECKERS_NAMESPACE.Text::removeFileExtension($filename);
-        }, $files);
-
-        $this->addCheckers($checkers);
+        // Registered with a leading backslash, as when they were discovered from the directory:
+        // DomFormatter and third-party removeCheckers() calls compare against that form.
+        $this->addCheckers(array_map(static function (string $class): string {
+            return '\\'.$class;
+        }, self::DEFAULT_CHECKERS));
     }
 
     /**
@@ -225,7 +263,8 @@ class DomCheckerProvider
     public function register($checker)
     {
         if ($checker instanceof AbstractDomChecker) {
-            $this->addChecker($checker);
+            // Stored as a class-string, with the same leading backslash as the default checkers.
+            $this->addChecker('\\'.\get_class($checker));
 
             return true;
         }
@@ -251,7 +290,7 @@ class DomCheckerProvider
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return array<int, NodeData>
      *
      * @throws InvalidWordTypeException
      */
@@ -313,16 +352,20 @@ class DomCheckerProvider
         }
 
         $this->unmergeableNodes = null;
+        // The cached nodes reference the whole DOM: kept until the next handle(), they pin the last parsed page in memory.
+        $this->resetDiscoverCaching();
 
         return $nodes;
     }
 
     /**
      * @param array<int, simple_html_dom_node> $discoveringNodes
-     * @param array<int, array<string, mixed>> $nodes
-     * @param class-string                     $class
+     * @param array<int, NodeData>             $nodes
+     * @param class-string<AbstractDomChecker> $class
      * @param string                           $property
      * @param int                              $wordType
+     *
+     * @param-out array<int, NodeData> $nodes
      *
      * @throws InvalidWordTypeException
      */

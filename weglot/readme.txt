@@ -2,9 +2,9 @@
 Contributors: remyb92, gmulti, wysija, wpr0ck, glx77
 Tags: translate, translation, multilingual, automatic translation, AI translation
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 6.5
+Stable tag: 6.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,24 +208,12 @@ See changelog for upgrade changes.
 
 == Changelog ==
 
-= 6.5 (23/11/2026) =
-* Security: Harden HTML parser placeholder handling. Purging your page cache after updating is recommended.
-* Security: The language data block embedded in translated pages now escapes < and >, so a crafted URL can no longer break the page.
-* New: Translate URL slugs on Weglot 2 projects. Projects that have slug translations get translated URLs as soon as the plugin is updated; former URLs redirect (301) to the new ones. To keep the former URLs, add add_filter( 'weglot_active_slugs', '__return_false' ); in a plugin or mu-plugin.
-* New: Divi: translate the content stored in data-et-multi-view (per-device texts).
-* New: Doofinder: the search query sent to the Doofinder layer can be translated back to the original language (opt in with the weglot_translate_doofinder_search filter).
-* Improvement: An API key defined by constant is masked on the settings screens, except its last 4 characters.
-* Improvement: The Weglot 2 admin screens are translatable.
-* Fix: The WordPress search on Weglot 2 projects no longer searches for an API error message.
-* Fix: Redirects to the WordPress admin no longer get a language prefix (redirect loop on /fr/wp-admin/).
-* Fix: Relative redirects (e.g. WooCommerce add to cart) no longer send visitors to the homepage.
-* Fix: The language switcher and hreflang tags keep the requested language when the request URI is rewritten.
-* Fix: Validating an API key on the settings screen no longer fails with a 400 error.
-* Fix: The API key is no longer wiped when saving another settings tab.
-* Fix: Pages no longer slow down when the switcher CDN is unreachable (versions.json is no longer fetched on every view).
-* Fix: Links to the Weglot 2 dashboard are no longer malformed.
-* Fix: The rollback no longer offers 6.4.1.
-* Fix: Stray files in the plugin folder (e.g. .DS_Store, macOS ._ copies, .php.bak backups) no longer cause a fatal error on translated pages.
+= 6.5.1 (08/12/2026) =
+* Security: The cache purge endpoint now validates the request signature before purging.
+* Improvement: Tested up to WordPress 7.2.
+* Fix: Stray files in the HTML parser library folder (e.g. .DS_Store, macOS ._ copies) no longer cause a fatal error on translated pages.
+* Improvement: Lower memory use when translating pages (HTML parser library 0.1.5).
+* Improvement: Weglot 2 translated slugs are loaded page by page and resumed across requests, so projects with tens of thousands of slugs get them reliably.
 
 = Older versions =
 

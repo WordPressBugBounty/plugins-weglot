@@ -169,7 +169,6 @@ class Parser_Service_Weglot {
 		if ( ! $media_enabled ) {
 			$remove_checker[] = '\Weglot\Parser\Check\Dom\ImageDataSource';
 			$remove_checker[] = '\Weglot\Parser\Check\Dom\ImageSource';
-			$remove_checker[] = '\Weglot\Parser\Check\Dom\ImageSourceSet';
 		}
 
 		if ( ! empty( $remove_checker ) ) {

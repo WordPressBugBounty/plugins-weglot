@@ -19,7 +19,7 @@ class Dom_Checkers_Service_Weglot {
 
 	/**
 	 * @since 2.0
-	 * @return array<int, string>
+	 * @return array<int, class-string<\Weglot\Parser\Check\Dom\AbstractDomChecker>>
 	 */
 	public function get_dom_checkers() {
 		$files    = self::get_checker_filenames( __DIR__ . '/../domcheckers' );

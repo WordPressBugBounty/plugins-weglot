@@ -2,6 +2,13 @@
 <img src="https://cdn.weglot.com/logo/logo-hor.png" height="40" />
 
 # Change Log
+## 6.5.1 (08/12/2026) =
+* Security: The cache purge endpoint now validates the request signature before purging.
+* Improvement: Tested up to WordPress 7.2.
+* Fix: Stray files in the HTML parser library folder (e.g. .DS_Store, macOS ._ copies) no longer cause a fatal error on translated pages.
+* Improvement: Lower memory use when translating pages (HTML parser library 0.1.5).
+* Improvement: Weglot 2 translated slugs are loaded page by page and resumed across requests, so projects with tens of thousands of slugs get them reliably.
+
 ## 6.5 (23/11/2026) =
 * Security: Harden HTML parser placeholder handling. Purging your page cache after updating is recommended.
 * Security: The language data block embedded in translated pages now escapes < and >, so a crafted URL can no longer break the page.

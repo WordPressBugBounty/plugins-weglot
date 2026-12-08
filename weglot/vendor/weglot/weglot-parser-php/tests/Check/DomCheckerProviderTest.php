@@ -3,7 +3,9 @@
 namespace Weglot\Parser\Tests\Check;
 
 use PHPUnit\Framework\TestCase;
+use Weglot\Parser\Check\Dom\AbstractDomChecker;
 use Weglot\Parser\Check\Dom\ExternalLinkHref;
+use Weglot\Parser\Check\DomCheckerProvider;
 use Weglot\Parser\ConfigProvider\ManualConfigProvider;
 use Weglot\Parser\Definitions\Enum\BotType;
 use Weglot\Parser\Definitions\Enum\WordType;
@@ -40,6 +42,57 @@ class DomCheckerProviderTest extends TestCase
     private function parser($url, int $translationEngine = 3)
     {
         return new Parser($translationEngine, new ManualConfigProvider($url, BotType::HUMAN, 'title'));
+    }
+
+    public function testDefaultCheckersAreLoadedInOrder(): void
+    {
+        $expected = [
+            '\Weglot\Parser\Check\Dom\Button',
+            '\Weglot\Parser\Check\Dom\ExternalLinkHref',
+            '\Weglot\Parser\Check\Dom\IframeSrc',
+            '\Weglot\Parser\Check\Dom\ImageAlt',
+            '\Weglot\Parser\Check\Dom\ImageDataSource',
+            '\Weglot\Parser\Check\Dom\ImageSource',
+            '\Weglot\Parser\Check\Dom\InputButtonDataValue',
+            '\Weglot\Parser\Check\Dom\InputButtonOrderText',
+            '\Weglot\Parser\Check\Dom\InputRadioOrderText',
+            '\Weglot\Parser\Check\Dom\LinkDataContent',
+            '\Weglot\Parser\Check\Dom\LinkDataHover',
+            '\Weglot\Parser\Check\Dom\LinkDataText',
+            '\Weglot\Parser\Check\Dom\LinkDataTitle',
+            '\Weglot\Parser\Check\Dom\LinkDataTooltip',
+            '\Weglot\Parser\Check\Dom\LinkDataValue',
+            '\Weglot\Parser\Check\Dom\LinkHref',
+            '\Weglot\Parser\Check\Dom\LinkTitle',
+            '\Weglot\Parser\Check\Dom\MetaContent',
+            '\Weglot\Parser\Check\Dom\MetaTitleContent',
+            '\Weglot\Parser\Check\Dom\Placeholder',
+            '\Weglot\Parser\Check\Dom\SpanTitle',
+            '\Weglot\Parser\Check\Dom\TdDataTitle',
+            '\Weglot\Parser\Check\Dom\Text',
+        ];
+
+        static::assertSame($expected, $this->parser('https://example.com/page')->getDomCheckerProvider()->getCheckers());
+    }
+
+    /**
+     * A checker added to src/Check/Dom/ must also be listed in DEFAULT_CHECKERS, or it never runs.
+     */
+    public function testEveryCheckerClassIsADefaultChecker(): void
+    {
+        $classes = [];
+        foreach (glob(\dirname(__DIR__, 2).'/src/Check/Dom/*.php') ?: [] as $file) {
+            $class = 'Weglot\\Parser\\Check\\Dom\\'.basename($file, '.php');
+            if (AbstractDomChecker::class !== $class) {
+                $classes[] = $class;
+            }
+        }
+        sort($classes);
+
+        $defaults = DomCheckerProvider::DEFAULT_CHECKERS;
+        sort($defaults);
+
+        static::assertSame($classes, $defaults);
     }
 
     public function testCheckersReceiveTheProvider(): void

@@ -5,6 +5,9 @@ namespace Weglot\Parser\Formatter;
 use Weglot\Parser\Definitions\TranslateEntry;
 use Weglot\Parser\Parser;
 
+/**
+ * @phpstan-template T of array
+ */
 abstract class AbstractFormatter
 {
     /**
@@ -61,8 +64,8 @@ abstract class AbstractFormatter
     }
 
     /**
-     * @param array<mixed> $array
-     * @param int          $index
+     * @param T   $array
+     * @param int $index
      */
     abstract public function handle(array $array, &$index): void;
 }

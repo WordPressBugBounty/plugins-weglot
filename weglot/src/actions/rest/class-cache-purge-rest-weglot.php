@@ -120,18 +120,6 @@ class Cache_Purge_Rest_Weglot implements Hooks_Interface_Weglot {
 			return new WP_Error( 'weglot_rest_invalid', 'Bad Request.', array( 'status' => 400 ) );
 		}
 
-		delete_transient( 'weglot_cache_cdn' );
-		delete_transient( 'weglot_slugs_cache' );
-
-		$parts = explode( '=', $signature_header, 2 );
-		if ( count( $parts ) !== 2 ) {
-			return new WP_Error( 'weglot_rest_invalid', 'Bad Request.', array( 'status' => 400 ) );
-		}
-		list( $algo, $provided_signature ) = $parts;
-
-		if ( 'sha256' !== $algo ) {
-			return new WP_Error( 'weglot_rest_invalid', 'Bad Request.', array( 'status' => 400 ) );
-		}
 		$request_timestamp = $request->get_header( 'x_weglot_timestamp' );
 		$body = $request->get_body();
 
@@ -147,14 +135,12 @@ class Cache_Purge_Rest_Weglot implements Hooks_Interface_Weglot {
 			}
 		}
 
-		$expected_signature = base64_encode( hash_hmac( 'sha256', $body, $api_key, true ) );
+		// The Weglot core (ProjectSettingFileConsumer) signs the raw body with the private key
+		// and sends the HMAC as bare hex, without an algorithm prefix.
+		$expected_signature = hash_hmac( 'sha256', $body, $api_key );
 
-		if ( ! preg_match( '/^[A-Za-z0-9+\/=]+$/', $provided_signature ) ) {
-			return new WP_Error( 'weglot_rest_invalid', 'Bad Request.', array( 'status' => 400 ) );
-		}
-
-		if ( ! hash_equals( $expected_signature, $provided_signature ) ) {
-			return new WP_Error( 'weglot_rest_invalid', 'Bad Request.', array( 'status' => 400 ) );
+		if ( ! hash_equals( $expected_signature, strtolower( trim( $signature_header ) ) ) ) {
+			return new WP_Error( 'weglot_rest_invalid_signature', 'Bad Request.', array( 'status' => 400 ) );
 		}
 
 		return true;

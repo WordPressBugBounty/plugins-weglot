@@ -8,6 +8,9 @@ use Weglot\Parser\Util\JsonUtil;
 use Weglot\Parser\Util\SourceType;
 use Weglot\Parser\Util\Text;
 
+/**
+ * @phpstan-import-type JsonTree from Parser
+ */
 class JsonChecker
 {
     /**
@@ -105,7 +108,7 @@ class JsonChecker
     }
 
     /**
-     * @return array<string, mixed>
+     * @return JsonTree
      *
      * @throws InvalidWordTypeException
      */
