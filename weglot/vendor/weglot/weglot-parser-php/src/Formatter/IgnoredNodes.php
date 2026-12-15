@@ -31,6 +31,20 @@ class IgnoredNodes
     protected $preservedFragments = [];
 
     /**
+     * The source with its inert content emptied: what a browser parses as markup.
+     *
+     * @var string
+     */
+    protected $renderedMarkup = '';
+
+    /**
+     * Escaped fragment => the markup it replaced, with the fragments nested in it already put back.
+     *
+     * @var array<string, string>
+     */
+    protected $replacements = [];
+
+    /**
      * @param string $source
      */
     public function __construct($source = '')
@@ -81,6 +95,22 @@ class IgnoredNodes
     }
 
     /**
+     * The regex escapes inline tags wherever they are in the raw source, a script string or an
+     * attribute value included: only a fragment found as is in this markup is recorded for
+     * restore().
+     *
+     * @param string $renderedMarkup
+     *
+     * @return $this
+     */
+    public function setRenderedMarkup($renderedMarkup)
+    {
+        $this->renderedMarkup = $renderedMarkup;
+
+        return $this;
+    }
+
+    /**
      * @param string $source
      *
      * @return $this
@@ -105,13 +135,61 @@ class IgnoredNodes
      */
     protected function replaceContent($matches): void
     {
+        $escaped = $this->escape($matches);
+        $markup = $this->restore($matches[0]);
+        if (str_contains($this->renderedMarkup, $markup)) {
+            $this->replacements[$escaped] = $markup;
+        }
+
         $this->setSource(
             str_replace(
                 $matches[0],
-                $this->escape($matches),
+                $escaped,
                 $this->getSource()
             )
         );
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function getReplacements(): array
+    {
+        return $this->replacements;
+    }
+
+    /**
+     * Not done in setSource(): replaceContent() calls it for every escaped match.
+     *
+     * @param array<string, string> $replacements
+     *
+     * @return $this
+     */
+    public function setReplacements(array $replacements)
+    {
+        $this->replacements = $replacements;
+
+        return $this;
+    }
+
+    /**
+     * Puts back the inline tags this formatter escaped that the page renders as markup. Matching
+     * is by text: entity text identical to one of them (a visitor's comment) becomes markup the
+     * page already runs; any other entity stays escaped. One strtr() pass, longest
+     * fragment first: it runs on every skipped node, which is nearly every node of a page with a
+     * whitelist.
+     *
+     * @param string $text
+     *
+     * @return string
+     */
+    public function restore($text)
+    {
+        if ([] === $this->replacements || !str_contains($text, '&lt;')) {
+            return $text;
+        }
+
+        return strtr($text, $this->replacements);
     }
 
     /**

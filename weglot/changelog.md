@@ -2,6 +2,9 @@
 <img src="https://cdn.weglot.com/logo/logo-hor.png" height="40" />
 
 # Change Log
+## 6.5.2 (14/12/2026) =
+* Security: Harden HTML parser handling of escaped text. Purging your page cache after updating is recommended.
+
 ## 6.5.1 (08/12/2026) =
 * Security: The cache purge endpoint now validates the request signature before purging.
 * Improvement: Tested up to WordPress 7.2.

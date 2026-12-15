@@ -26,7 +26,8 @@
 		"gmulti/morphism-php": "dev-dev-bugfix"
 	},
 	"conflict": {
-		"weglot/simplehtmldom": "<0.8.5"
+		"weglot/simplehtmldom": "<0.8.5",
+		"weglot/weglot-parser-php": "<0.1.6"
 	},
 	"repositories": [
 		{

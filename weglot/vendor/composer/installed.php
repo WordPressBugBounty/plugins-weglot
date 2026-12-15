@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'weglot/translate-wordpress',
-        'pretty_version' => '6.5.1',
-        'version' => '6.5.1.0',
-        'reference' => '4e82cacde18d9bf9bfb2eab3aba3243661a1d00e',
+        'pretty_version' => '6.5.2',
+        'version' => '6.5.2.0',
+        'reference' => '5dc73316b0bd2828b5c49f132683a19fa02aa985',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -56,9 +56,9 @@
             'dev_requirement' => false,
         ),
         'weglot/translate-wordpress' => array(
-            'pretty_version' => '6.5.1',
-            'version' => '6.5.1.0',
-            'reference' => '4e82cacde18d9bf9bfb2eab3aba3243661a1d00e',
+            'pretty_version' => '6.5.2',
+            'version' => '6.5.2.0',
+            'reference' => '5dc73316b0bd2828b5c49f132683a19fa02aa985',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -74,9 +74,9 @@
             'dev_requirement' => false,
         ),
         'weglot/weglot-parser-php' => array(
-            'pretty_version' => '0.1.5',
-            'version' => '0.1.5.0',
-            'reference' => 'f5aa0e646389f831949e871f04d9ce7c5f14b776',
+            'pretty_version' => '0.1.6',
+            'version' => '0.1.6.0',
+            'reference' => '032dc7eccd6e596bd79c4e37fb00fef8c15e9921',
             'type' => 'library',
             'install_path' => __DIR__ . '/../weglot/weglot-parser-php',
             'aliases' => array(),

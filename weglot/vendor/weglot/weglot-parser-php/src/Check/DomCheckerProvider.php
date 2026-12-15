@@ -383,9 +383,10 @@ class DomCheckerProvider
                     'property' => $property,
                 ];
             } else {
-                if (str_contains($node->$property, '&gt;') || str_contains($node->$property, '&lt;')) {
-                    $node->$property = str_replace(['&lt;', '&gt;'], ['<', '>'], $node->$property);
-                }
+                // The page's own entities (a visitor's comment) stay escaped: only the inline tags
+                // the engine 2 merge escaped come back, and a script or a style gets its source back.
+                $original = $this->getParser()->getRawTextOriginal($node);
+                $node->$property = $original ?? $this->getParser()->getIgnoredNodesFormatter()->restore($node->$property);
             }
         }
     }

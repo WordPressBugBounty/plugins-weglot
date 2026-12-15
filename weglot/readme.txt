@@ -4,7 +4,7 @@ Tags: translate, translation, multilingual, automatic translation, AI translatio
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 6.5.1
+Stable tag: 6.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,12 +208,8 @@ See changelog for upgrade changes.
 
 == Changelog ==
 
-= 6.5.1 (08/12/2026) =
-* Security: The cache purge endpoint now validates the request signature before purging.
-* Improvement: Tested up to WordPress 7.2.
-* Fix: Stray files in the HTML parser library folder (e.g. .DS_Store, macOS ._ copies) no longer cause a fatal error on translated pages.
-* Improvement: Lower memory use when translating pages (HTML parser library 0.1.5).
-* Improvement: Weglot 2 translated slugs are loaded page by page and resumed across requests, so projects with tens of thousands of slugs get them reliably.
+= 6.5.2 (14/12/2026) =
+* Security: Harden HTML parser handling of escaped text. Purging your page cache after updating is recommended.
 
 = Older versions =
 

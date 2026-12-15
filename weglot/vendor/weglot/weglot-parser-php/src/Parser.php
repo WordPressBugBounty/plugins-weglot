@@ -387,6 +387,30 @@ class Parser
     }
 
     /**
+     * Engine 2: the source content of each script and style the merge escaped, by element of
+     * the parsed DOM.
+     *
+     * @var \SplObjectStorage<simple_html_dom_node, string>|null
+     */
+    private $rawTextOriginals;
+
+    /**
+     * A browser never decodes entities in a script or a style: a skipped text node there gets its
+     * source content back as is, not through the record of escaped fragments.
+     *
+     * @param simple_html_dom_node $node
+     */
+    public function getRawTextOriginal($node): ?string
+    {
+        $element = $node->parent;
+        if (null === $this->rawTextOriginals || null === $element || !$this->rawTextOriginals->contains($element)) {
+            return null;
+        }
+
+        return $this->rawTextOriginals[$element];
+    }
+
+    /**
      * @param string             $source
      * @param array<int, string> $extraKeys
      *
@@ -416,11 +440,55 @@ class Parser
      */
     public function parseHTML($source)
     {
+        // Each source restores its own fragments only: the JSON and regex checkers call parseHTML()
+        // again on a value of this page, whose record must not leak into the page's nodes.
+        $ignoredNodesFormatter = $this->getIgnoredNodesFormatter();
+        $outerReplacements = $ignoredNodesFormatter->getReplacements();
+        $outerRawTextOriginals = $this->rawTextOriginals;
+        $ignoredNodesFormatter->setReplacements([]);
+        $this->rawTextOriginals = null;
+
+        try {
+            return $this->parseHTMLSource($source);
+        } finally {
+            $ignoredNodesFormatter->setReplacements($outerReplacements);
+            $this->rawTextOriginals = $outerRawTextOriginals;
+        }
+    }
+
+    /**
+     * @param string $source
+     *
+     * @phpstan-return HtmlTree|string
+     */
+    private function parseHTMLSource($source)
+    {
         if (2 == $this->translationEngine) {
             $ignoredNodesFormatter = $this->getIgnoredNodesFormatter();
+            $ignoredNodes = $ignoredNodesFormatter->getIgnoredNodes();
+            $sourceDom = \WGSimpleHtmlDom\str_get_html(
+                $source,
+                true,
+                true,
+                WG_DEFAULT_TARGET_CHARSET,
+                false
+            );
+            $renderedMarkup = '';
+            $preservedFragments = [];
+            $rawTexts = null;
+            if (false !== $sourceDom) {
+                $preservedFragments = $this->findUnmergeableFragments($sourceDom, $ignoredNodes);
+                $rawTexts = array_map(static function ($element) {
+                    return $element->innertext();
+                }, $sourceDom->find('script, style'));
+                $renderedMarkup = $this->renderedMarkup($sourceDom);
+                $sourceDom->clear();
+            }
+
             $ignoredNodesFormatter
                 ->setSource($source)
-                ->setPreservedFragments($this->findUnmergeableFragments($source, $ignoredNodesFormatter->getIgnoredNodes()))
+                ->setRenderedMarkup($renderedMarkup)
+                ->setPreservedFragments($preservedFragments)
                 ->handle();
             $source = $ignoredNodesFormatter->getSource();
         }
@@ -435,6 +503,10 @@ class Parser
 
         if (false === $dom) {
             return $source;
+        }
+
+        if (isset($rawTexts)) {
+            $this->rawTextOriginals = $this->pairRawTexts($dom, $rawTexts);
         }
 
         if (!empty($this->whiteList)) {
@@ -467,39 +539,93 @@ class Parser
      * markup outside the selector context is kept apart too, and uppercase tag or attribute names
      * never match, since the DOM lowercases them.
      *
-     * @param string             $source
+     * @param simple_html_dom    $sourceDom    throwaway DOM of the source, shared with renderedMarkup()
      * @param array<int, string> $ignoredNodes
      *
      * @return array<int, string>
      */
-    protected function findUnmergeableFragments($source, array $ignoredNodes)
+    protected function findUnmergeableFragments($sourceDom, array $ignoredNodes)
     {
         if (empty($this->mergedSelectorsRemove)) {
             return [];
         }
 
-        $dom = \WGSimpleHtmlDom\str_get_html(
-            $source,
-            true,
-            true,
-            WG_DEFAULT_TARGET_CHARSET,
-            false
-        );
-
-        if (false === $dom) {
-            return [];
-        }
-
         $fragments = [];
         foreach ($this->mergedSelectorsRemove as $selector) {
-            foreach ($dom->find($selector) as $match) {
+            foreach ($sourceDom->find($selector) as $match) {
                 $fragments = array_merge($fragments, $this->findIgnoredFragments($match, $ignoredNodes));
             }
         }
 
-        $dom->clear();
-
         return array_values(array_unique($fragments));
+    }
+
+    /**
+     * Pairs the scripts and styles of the parsed DOM with their source content, in document
+     * order. Escaping inline tags in the source never adds nor removes one: on a count mismatch
+     * nothing is paired, and the record of escaped fragments applies as for any other node.
+     *
+     * @param simple_html_dom    $dom
+     * @param array<int, string> $rawTexts
+     *
+     * @return \SplObjectStorage<simple_html_dom_node, string>
+     */
+    private function pairRawTexts($dom, array $rawTexts): \SplObjectStorage
+    {
+        /** @var \SplObjectStorage<simple_html_dom_node, string> $originals */
+        $originals = new \SplObjectStorage();
+        $elements = $dom->find('script, style');
+        if (\count($elements) !== \count($rawTexts)) {
+            return $originals;
+        }
+
+        foreach ($elements as $index => $element) {
+            if ($element->innertext() !== $rawTexts[$index]) {
+                $originals[$element] = $rawTexts[$index];
+            }
+        }
+
+        return $originals;
+    }
+
+    /**
+     * The source as a browser parses it into markup: script, style, comments and the content of
+     * the tags it shows as text or never renders are emptied, and so are the attribute values
+     * holding a "<". Empties the DOM it is given: call it last.
+     *
+     * @param simple_html_dom $sourceDom
+     */
+    private function renderedMarkup($sourceDom): string
+    {
+        $this->emptyInertContent($sourceDom->root);
+
+        return $sourceDom->save();
+    }
+
+    /**
+     * @param simple_html_dom_node $node
+     */
+    private function emptyInertContent($node): void
+    {
+        foreach ($node->nodes as $child) {
+            if ('comment' === $child->tag) {
+                $child->outertext = '';
+                continue;
+            }
+
+            if (\in_array($child->tag, ['script', 'style', 'textarea', 'title', 'template', 'noscript', 'xmp', 'iframe', 'noembed', 'noframes', 'plaintext'], true)) {
+                $child->innertext = '';
+                continue;
+            }
+
+            foreach ($child->getAllAttributes() as $name => $value) {
+                if (\is_string($value) && str_contains($value, '<')) {
+                    $child->setAttribute($name, '');
+                }
+            }
+
+            $this->emptyInertContent($child);
+        }
     }
 
     /**

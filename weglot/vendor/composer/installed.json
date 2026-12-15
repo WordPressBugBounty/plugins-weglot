@@ -334,17 +334,17 @@
         },
         {
             "name": "weglot/weglot-parser-php",
-            "version": "0.1.5",
-            "version_normalized": "0.1.5.0",
+            "version": "0.1.6",
+            "version_normalized": "0.1.6.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:weglot/weglot-parser-php.git",
-                "reference": "f5aa0e646389f831949e871f04d9ce7c5f14b776"
+                "reference": "032dc7eccd6e596bd79c4e37fb00fef8c15e9921"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/weglot/weglot-parser-php/zipball/f5aa0e646389f831949e871f04d9ce7c5f14b776",
-                "reference": "f5aa0e646389f831949e871f04d9ce7c5f14b776",
+                "url": "https://api.github.com/repos/weglot/weglot-parser-php/zipball/032dc7eccd6e596bd79c4e37fb00fef8c15e9921",
+                "reference": "032dc7eccd6e596bd79c4e37fb00fef8c15e9921",
                 "shasum": ""
             },
             "require": {
@@ -358,7 +358,7 @@
                 "phpstan/phpstan": "^2.0",
                 "phpunit/phpunit": "^9.6 || ^10.5 || ^11.4"
             },
-            "time": "2026-12-01T12:13:05+00:00",
+            "time": "2026-12-10T13:03:26+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -387,7 +387,7 @@
             ],
             "description": "Standalone DOM parser for Weglot — extracts and applies translatable content without API calls",
             "support": {
-                "source": "https://github.com/weglot/weglot-parser-php/tree/0.1.5",
+                "source": "https://github.com/weglot/weglot-parser-php/tree/0.1.6",
                 "issues": "https://github.com/weglot/weglot-parser-php/issues"
             },
             "install-path": "../weglot/weglot-parser-php"
