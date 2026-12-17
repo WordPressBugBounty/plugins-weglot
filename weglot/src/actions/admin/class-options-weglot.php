@@ -12,6 +12,7 @@ use WeglotWP\Helpers\Helper_Pages_Weglot;
 use WeglotWP\Helpers\Helper_Flag_Type;
 use WeglotWP\Models\Hooks_Interface_Weglot;
 use WeglotWP\Services\Option_Service_Weglot;
+use WeglotWP\Services\Project_Connection_Service_Weglot;
 use WeglotWP\Services\User_Api_Service_Weglot;
 use WeglotWP\Services\Version_Service_Weglot;
 use WeglotWP\Services\Webhook_Service_Weglot;
@@ -103,73 +104,19 @@ class Options_Weglot implements Hooks_Interface_Weglot {
 
 
 		$api_key_private = isset( $_POST['api_key_private'] ) ? sanitize_text_field( wp_unslash( $_POST['api_key_private'] ) ) : '';
-		$api_key_private = $this->option_services->resolve_submitted_api_key_private( $api_key_private );
 
-		if ( '' === $api_key_private || strlen( $api_key_private ) < 10 ) {
-			wp_send_json_error( array( 'message' => 'Invalid API key.' ) );
+		$saved = weglot_get_service( Project_Connection_Service_Weglot::class )->save_settings(
+			$api_key_private,
+			array(
+				'translate_search' => isset( $_POST['translate_search'] ) && '1' === $_POST['translate_search'],
+				'translate_amp'    => isset( $_POST['translate_amp'] ) && '1' === $_POST['translate_amp'],
+				'translate_email'  => isset( $_POST['translate_email'] ) && '1' === $_POST['translate_email'],
+			)
+		);
+
+		if ( is_wp_error( $saved ) ) {
+			wp_send_json_error( array( 'message' => $saved->get_error_message() ) );
 		}
-
-		$validation = $this->option_services->get_options_from_api_with_api_key( $api_key_private, true );
-		if ( ! is_array( $validation ) || empty( $validation['success'] ) ) {
-			wp_send_json_error( array( 'message' => 'Invalid API key.' ) );
-		}
-
-		$this->option_services->set_api_key_private( $api_key_private );
-
-
-		$options = $this->option_services->get_options();
-
-		$translate_search = isset( $_POST['translate_search'] ) && '1' === $_POST['translate_search'];
-		$translate_amp    = isset( $_POST['translate_amp'] )    && '1' === $_POST['translate_amp'];
-		$translate_email  = isset( $_POST['translate_email'] )  && '1' === $_POST['translate_email'];
-
-		$options['custom_settings']['translate_search'] = $translate_search;
-		$options['custom_settings']['translate_amp']    = $translate_amp;
-		$options['custom_settings']['translate_email']  = $translate_email;
-
-		$backup = false;
-		$has_first_settings = $this->option_services->get_has_first_settings();
-		if ( $has_first_settings ) {
-			$backup = get_option( 'weglot_settings_backup' );
-			if ( $backup && is_array( $backup ) && isset( $backup['custom_settings'] ) && is_array( $backup['custom_settings'] ) ) {
-				$options['custom_settings'] = array_merge(
-					isset( $options['custom_settings'] ) ? $options['custom_settings'] : array(),
-					$backup['custom_settings']
-				);
-			}
-		}
-
-		$api_response = $this->option_services->save_options_to_weglot_v2( $options );
-
-		if ( ! $api_response['success'] ) {
-			wp_send_json_error( array( 'message' => 'Error while saving to Weglot API' ) );
-		}
-		$options_bdd = $this->option_services->get_options_bdd_v3();
-		$options_bdd['custom_settings']['translate_search'] = $translate_search;
-		$options_bdd['custom_settings']['translate_amp']    = $translate_amp;
-		$options_bdd['custom_settings']['translate_email']  = $translate_email;
-
-		if ( $backup && is_array( $backup ) ) {
-			foreach ( array( 'custom_urls', 'menu_switcher', 'flag_css', 'active_wc_reload' ) as $key ) {
-				if ( isset( $backup[ $key ] ) ) {
-					$options_bdd[ $key ] = $backup[ $key ];
-				}
-			}
-			if ( isset( $backup['custom_settings'] ) && is_array( $backup['custom_settings'] ) ) {
-				$options_bdd['custom_settings'] = array_merge(
-					isset( $options_bdd['custom_settings'] ) ? $options_bdd['custom_settings'] : array(),
-					$backup['custom_settings']
-				);
-			}
-			delete_option( 'weglot_settings_backup' );
-		}
-
-		$this->option_services->set_options( $options_bdd );
-
-		// Delete the transient so the next request re-fetches raw API data.
-		// Storing post-Morphism options here would corrupt the transient and
-		// cause double-mapping issues on the next get_options() call.
-		delete_transient( 'weglot_cache_cdn' );
 
 		wp_send_json_success( array( 'message' => 'ok' ) );
 	}

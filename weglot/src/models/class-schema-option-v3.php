@@ -246,6 +246,10 @@ class Schema_Option_V3 {
 				'path' => 'languages',
 				'fn'   => function ( $languages ) {
 					$private = array();
+					// Morphism passes false when the v2 API omits "languages" (project with no language pair).
+					if ( ! is_array( $languages ) ) {
+						return $private;
+					}
 					foreach ( $languages as $item ) {
 						$lang = isset( $item['language_to'] ) ? $item['language_to'] : null;
 						if ( null === $lang ) {

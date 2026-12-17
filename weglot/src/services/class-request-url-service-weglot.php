@@ -364,12 +364,23 @@ class Request_Url_Service_Weglot {
 	 * @return string[]
 	 */
 	public function get_excluded_languages_for_current_url() {
+		return $this->get_excluded_languages_for_url( $this->get_full_url() );
+	}
+
+	/**
+	 * Languages a page is unpublished in (Weglot 2 page unpublications), as internal codes.
+	 *
+	 * @param string $url A page of this site, in any language.
+	 * @return string[]
+	 * @since 6.5.3
+	 */
+	public function get_excluded_languages_for_url( $url ) {
 		$page_unpublications = $this->option_services->get_page_unpublications();
 		if ( empty( $page_unpublications ) ) {
 			return array();
 		}
 
-		$current_path = wp_parse_url( $this->get_full_url(), PHP_URL_PATH );
+		$current_path = wp_parse_url( $url, PHP_URL_PATH );
 		if ( ! $current_path ) {
 			return array();
 		}

@@ -61,6 +61,10 @@ abstract class Context_Weglot {
 			'\WeglotWP\Services\Version_Service_Weglot',
 			'\WeglotWP\Services\Webhook_Service_Weglot',
 			'\WeglotWP\Services\Slug_Translation_V2_Service_Weglot',
+			'\WeglotWP\Services\Project_Connection_Service_Weglot',
+			'\WeglotWP\Services\Project_Invitation_Service_Weglot',
+			'\WeglotWP\Services\Project_Rules_Service_Weglot',
+			'\WeglotWP\Services\Switcher_Template_Service_Weglot',
 
 			'\WeglotWP\Third\Amp\Amp_Service_Weglot',
 			'\WeglotWP\Third\Calderaforms\Caldera_Active',
@@ -108,6 +112,7 @@ abstract class Context_Weglot {
 			'\WeglotWP\Actions\Front\Shortcode_Weglot',
 			'\WeglotWP\Actions\Front\Redirect_Log_User_Weglot',
 			'\WeglotWP\Actions\Migration_Weglot',
+			'\WeglotWP\Actions\Abilities_Weglot',
 			'\WeglotWP\Actions\Front\Front_Menu_Weglot',
 			'\WeglotWP\Actions\Front\Search_Weglot',
 			'\WeglotWP\Actions\Front\Redirect_Comment',
@@ -150,6 +155,28 @@ abstract class Context_Weglot {
 	}
 }
 
+
+/**
+ * Load the wordpress.org language pack, then the translations bundled in languages/.
+ *
+ * The first file loaded for a domain wins and later ones only fill its gaps, so the pack stays
+ * authoritative while the bundle covers strings it lacks (new, waiting for validation, or no pack
+ * built yet). load_plugin_textdomain() cannot do this: it ignores the bundle once a pack exists.
+ *
+ * @param string|null $locale Locale passed by change_locale; the current locale when empty (init passes '').
+ * @return void
+ * @since 6.5
+ */
+function weglot_load_textdomain( $locale = null ) {
+	$locale = is_string( $locale ) && '' !== $locale ? $locale : determine_locale();
+	/** This filter is documented in wp-includes/l10n.php */
+	$locale = apply_filters( 'plugin_locale', $locale, 'weglot' );
+
+	// Reloadable, so that just-in-time loading still works after a locale switch.
+	unload_textdomain( 'weglot', true );
+	load_textdomain( 'weglot', WP_LANG_DIR . '/plugins/weglot-' . $locale . '.mo', $locale );
+	load_textdomain( 'weglot', WEGLOT_DIR_LANGUAGES . '/weglot-' . $locale . '.mo', $locale );
+}
 
 /**
  * Init plugin
@@ -201,6 +228,8 @@ function weglot_init() {
 		add_action( 'admin_notices', array( '\WeglotWP\Notices\Json_Function_Weglot', 'admin_notice' ) );
 	}
 
-	load_plugin_textdomain( 'weglot', false, WEGLOT_DIR_LANGUAGES );
+	// Priority 0: the widget translates its name on init:1 (wp_widgets_init).
+	add_action( 'init', 'weglot_load_textdomain', 0 );
+	add_action( 'change_locale', 'weglot_load_textdomain' );
 	Context_Weglot::weglot_get_context()->init_plugin();
 }

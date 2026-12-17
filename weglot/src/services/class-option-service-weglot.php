@@ -129,6 +129,19 @@ class Option_Service_Weglot {
 	}
 
 	/**
+	 * Forgets the options and slugs read earlier in this request, so the next read follows the
+	 * API key saved since.
+	 *
+	 * @return void
+	 * @since 6.5.3
+	 */
+	public function forget_memoized_options() {
+		$this->options_cdn      = null;
+		$this->slugs_cache      = null;
+		$this->options_from_api = null;
+	}
+
+	/**
 	 * Drops the options and slugs caches when they were filled for another API key.
 	 *
 	 * Neither transient is tied to the key it was built for: after switching key (database to
@@ -782,11 +795,25 @@ class Option_Service_Weglot {
 			? $options['api_key_private']
 			: $this->get_api_key_private();
 
-		$data = array(
-			'customSettings' => wp_json_encode( $options['custom_settings'] ),
+		return $this->patch_project_settings(
+			array(
+				'customSettings' => wp_json_encode( $options['custom_settings'] ),
+			),
+			$api_key_private
 		);
+	}
 
-		$body = wp_json_encode( $data );
+	/**
+	 * Sends the given project settings fields (camelCase, as PATCH /projects/settings takes them).
+	 *
+	 * @param array<string,mixed> $fields
+	 * @param string              $api_key_private
+	 *
+	 * @return array<string,mixed> success, plus code and the decoded error body (body) on a refusal.
+	 * @since 6.5.3
+	 */
+	public function patch_project_settings( array $fields, $api_key_private ) {
+		$body = wp_json_encode( $fields );
 		if ( false === $body ) {
 			return array(
 				'success' => false,
@@ -812,10 +839,59 @@ class Option_Service_Weglot {
 			return array( 'success' => false );
 		}
 
+		// The API answers a rejected write (401, 403, 5xx) with a response, not a WP_Error.
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( $code < 200 || $code >= 300 ) {
+			$error_body = json_decode( wp_remote_retrieve_body( $response ), true );
+			return array(
+				'success' => false,
+				'code'    => $code,
+				'body'    => is_array( $error_body ) ? $error_body : array(),
+			);
+		}
+
 		return array(
 			'success' => true,
 			'result'  => json_decode( wp_remote_retrieve_body( $response ), true ),
 		);
+	}
+
+	/**
+	 * The project settings exactly as the API returns them, for a read-modify-write: no merge
+	 * with the local options, no filter, no cache, and objects kept as objects, so an empty
+	 * object sent back stays {} and not [].
+	 *
+	 * @param string $api_key_private
+	 *
+	 * @return object|null Null on a network error, a non-2xx answer or an error body.
+	 * @since 6.5.3
+	 */
+	public function get_project_settings( $api_key_private ) {
+		$response = Helper_API::vip_safe_wp_remote_get(
+			Helper_API::get_api_domain( $api_key_private ) . '/projects/settings',
+			array(
+				'timeout' => 3,
+				'headers' => array(
+					'Authorization' => 'Key ' . $api_key_private,
+				),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return null;
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( $code < 200 || $code >= 300 ) {
+			return null;
+		}
+
+		$settings = json_decode( wp_remote_retrieve_body( $response ) );
+		if ( ! is_object( $settings ) || isset( $settings->error ) ) {
+			return null;
+		}
+
+		return $settings;
 	}
 
 	/**

@@ -41,6 +41,11 @@ abstract class Helper_API {
 
 	const DASHBOARD_BASE_V2         = 'https://auth.weglot.com';
 	const DASHBOARD_BASE_V2_STAGING = 'https://auth.weglot.dev';
+	// Regional Weglot 2 dashboards, filled with the region of the project's API host. Only the
+	// regions whose dashboard host is confirmed: another region falls back on DASHBOARD_BASE_V2.
+	const DASHBOARD_APP_V2         = 'https://%s.app.weglot.com';
+	const DASHBOARD_APP_V2_STAGING = 'https://%s.app.weglot.dev';
+	const DASHBOARD_APP_V2_REGIONS = array( 'eu' );
 
 	/**
 	 * Returns the Version_Service_Weglot instance, or null if not yet registered (e.g. during a plugin update
@@ -209,16 +214,17 @@ abstract class Helper_API {
 	 *
 	 * @param string               $workspace_slug
 	 * @param string               $project_slug
-	 * @param string               $path  Dashboard page, e.g. 'languages' or 'visual-editor'.
+	 * @param string               $path          Dashboard page, e.g. 'languages' or 'visual-editor'.
 	 * @param array<string,string> $query
+	 * @param string|null          $dashboard_url Null: get_dashboard_url().
 	 * @return string
 	 */
-	public static function build_dashboard_project_url( $workspace_slug, $project_slug, $path, $query = array() ) {
+	public static function build_dashboard_project_url( $workspace_slug, $project_slug, $path, $query = array(), $dashboard_url = null ) {
 		if ( '' === trim( (string) $project_slug ) ) {
-			return self::get_dashboard_url();
+			return null === $dashboard_url ? self::get_dashboard_url() : $dashboard_url;
 		}
 
-		return self::build_dashboard_workspace_url( $workspace_slug, rawurlencode( (string) $project_slug ) . '/' . $path, $query );
+		return self::build_dashboard_workspace_url( $workspace_slug, rawurlencode( (string) $project_slug ) . '/' . $path, $query, $dashboard_url );
 	}
 
 	/**
@@ -227,10 +233,11 @@ abstract class Helper_API {
 	 * @param string               $workspace_slug
 	 * @param string               $path
 	 * @param array<string,string> $query
+	 * @param string|null          $dashboard_url Null: get_dashboard_url().
 	 * @return string
 	 */
-	public static function build_dashboard_workspace_url( $workspace_slug, $path, $query = array() ) {
-		$dashboard_url = self::get_dashboard_url();
+	public static function build_dashboard_workspace_url( $workspace_slug, $path, $query = array(), $dashboard_url = null ) {
+		$dashboard_url = null === $dashboard_url ? self::get_dashboard_url() : $dashboard_url;
 		if ( '' === trim( (string) $workspace_slug ) ) {
 			return $dashboard_url;
 		}
@@ -238,6 +245,28 @@ abstract class Helper_API {
 		$url = untrailingslashit( $dashboard_url ) . '/' . rawurlencode( (string) $workspace_slug ) . '/' . ltrim( $path, '/' );
 
 		return array() === $query ? $url : add_query_arg( array_map( 'rawurlencode', $query ), $url );
+	}
+
+	/**
+	 * Weglot 2 dashboard of the project's region, read from its API host: eu.api.weglot.com gives
+	 * https://eu.app.weglot.com. Any other host falls back to the Weglot 2 login host, never to
+	 * get_dashboard_url(), which picks Weglot 1 when the onboarding version option says so.
+	 *
+	 * @param mixed $api_base_url The project's api_base_url, as GET /projects/settings returns it.
+	 * @return string
+	 * @since 6.5.3
+	 */
+	public static function get_dashboard_app_url( $api_base_url ) {
+		$host = is_string( $api_base_url ) ? wp_parse_url( trim( $api_base_url ), PHP_URL_HOST ) : null;
+		$host = is_string( $host ) ? strtolower( $host ) : '';
+
+		if ( 1 === preg_match( '/^([a-z]{2})\.api\.weglot\.(com|dev)\z/', $host, $match ) && in_array( $match[1], self::DASHBOARD_APP_V2_REGIONS, true ) ) {
+			return sprintf( 'dev' === $match[2] ? self::DASHBOARD_APP_V2_STAGING : self::DASHBOARD_APP_V2, $match[1] );
+		}
+
+		$staging = '' === $host ? 'staging' === self::get_environment() : '.dev' === substr( $host, -4 );
+
+		return $staging ? self::DASHBOARD_BASE_V2_STAGING : self::DASHBOARD_BASE_V2;
 	}
 
 	/**

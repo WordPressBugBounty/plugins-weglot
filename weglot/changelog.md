@@ -2,6 +2,13 @@
 <img src="https://cdn.weglot.com/logo/logo-hor.png" height="40" />
 
 # Change Log
+## 6.5.3 (17/12/2026) =
+* New: Site builders and AI agents can connect a Weglot 2 project and manage its languages, exclusions, automatic language redirection, language switchers and custom CSS through the WordPress Abilities API (WordPress 6.9+). Off by default: sites opt in with the `weglot_abilities_enabled` filter.
+* Improvement: The admin screens fall back on bundled translations for strings missing from the wordpress.org language pack (Danish, Dutch, French, German, Italian, Polish, Portuguese (Brazil), Spanish, Swedish, Turkish).
+* Fix: A Weglot 2 project without a destination language no longer triggers PHP warnings or shows a switcher with only the original language, and the first-settings box waits for a language.
+* Fix: A language switcher placed with a CSS selector that contains quotes (e.g. [data-menu="main"]) no longer breaks the switcher HTML.
+* Fix: The Weglot 2 setup screen reports an error when the Weglot API refuses to save the settings, instead of reporting success.
+
 ## 6.5.2 (14/12/2026) =
 * Security: Harden HTML parser handling of escaped text. Purging your page cache after updating is recommended.
 

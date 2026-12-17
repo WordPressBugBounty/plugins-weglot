@@ -20,6 +20,7 @@ use WeglotWP\Services\Option_Service_Weglot;
 use WeglotWP\Services\Redirect_Service_Weglot;
 use WeglotWP\Services\Request_Url_Service_Weglot;
 use WeglotWP\Services\Slug_Translation_V2_Service_Weglot;
+use WeglotWP\Services\Switcher_Template_Service_Weglot;
 use WeglotWP\Services\Translate_Service_Weglot;
 use WeglotWP\Services\Feature_Flags_Service_Weglot;
 use WeglotWP\Services\Version_Service_Weglot;
@@ -35,7 +36,7 @@ class Translate_Page_Weglot implements Hooks_Interface_Weglot {
 	/**
 	 * Transient value remembering that versions.json could not provide a template.
 	 */
-	const TEMPLATE_HASH_NOT_FOUND = 'not_found';
+	const TEMPLATE_HASH_NOT_FOUND = Switcher_Template_Service_Weglot::TEMPLATE_HASH_NOT_FOUND;
 
 	/**
 	 * @var Option_Service_Weglot
@@ -699,6 +700,13 @@ class Translate_Page_Weglot implements Hooks_Interface_Weglot {
 	 */
 	public function enqueue_switcher_templatefile() {
 
+		// A Weglot 2 project can be connected before it has a language pair (Extendify setup):
+		// the template script would then render a switcher holding the original language only.
+		// Private languages count, so private-mode sites keep their switcher.
+		if ( array() === $this->language_services->get_destination_languages( true ) ) {
+			return;
+		}
+
 		$show_switcher = $this->request_url_services->get_weglot_url()->getExcludeOption( $this->current_language, 'language_button_displayed' );
 		$is_excluded = $this->request_url_services->get_weglot_url()->getExcludeOption( $this->current_language, 'exclusion_behavior' );
 
@@ -850,67 +858,14 @@ class Translate_Page_Weglot implements Hooks_Interface_Weglot {
 
 
 	/**
-	 * Retrieves the hash information for a given template name.
-	 * The method fetches template version data from a remote JSON file,
-	 * and caches the retrieved data in a transient for a week.
-	 *
-	 * Failures are cached too, for a few minutes: this runs on every page view, and an
-	 * unreachable versions.json would otherwise block each one on the HTTP timeout.
-	 *
 	 * @param string $template_name The name of the template to fetch the hash for.
 	 *
-	 * @return array<string,mixed>|null An array containing the template data if found, or null if the template is not found or if an error occurs.
+	 * @return array<string,mixed>|null The template data, or null if it is not found or on error.
+	 * @see Switcher_Template_Service_Weglot::get_template_hash()
 	 */
 	public function get_template_hash( $template_name ) {
-		$transient_key = 'template_hash_' . sanitize_key( $template_name );
-
-		$template_data = get_transient( $transient_key );
-		if ( self::TEMPLATE_HASH_NOT_FOUND === $template_data ) {
-			return null;
-		}
-		if ( false !== $template_data ) {
-			return is_array( $template_data ) ? $template_data : null;
-		}
-
-		$template = $this->fetch_template_hash( $template_name );
-		if ( null === $template ) {
-			set_transient( $transient_key, self::TEMPLATE_HASH_NOT_FOUND, 5 * MINUTE_IN_SECONDS );
-			return null;
-		}
-
-		set_transient( $transient_key, $template, WEEK_IN_SECONDS );
-		return $template;
+		return weglot_get_service( Switcher_Template_Service_Weglot::class )->get_template_hash( $template_name );
 	}
-
-	/**
-	 * Look a template up in the remote versions.json.
-	 *
-	 * @param string $template_name The name of the template to fetch the hash for.
-	 *
-	 * @return array<string,mixed>|null The template data, or null on any failure.
-	 */
-	private function fetch_template_hash( $template_name ) {
-		$url = esc_url( Helper_API::get_tpl_switchers_url() . 'versions.json' );
-
-		$response = Helper_API::vip_safe_wp_remote_get( $url, array( 'timeout' => 3 ) );
-		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
-			return null;
-		}
-
-		$data = json_decode( wp_remote_retrieve_body( $response ), true );
-		if ( ! is_array( $data ) || ! isset( $data['templates'] ) || ! is_array( $data['templates'] ) ) {
-			return null;
-		}
-
-		foreach ( $data['templates'] as $template ) {
-			if ( is_array( $template ) && isset( $template['name'] ) && $template['name'] === $template_name ) {
-				return $template;
-			}
-		}
-
-		return null;
-	}
-
 
 	/**
 	 * Retrieve the default options for the switcher configuration.

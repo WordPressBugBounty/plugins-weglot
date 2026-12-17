@@ -86,7 +86,9 @@ $saved_word_count = is_null( $saved_word_count ) ? 0 : (int) $saved_word_count;
 </div>
 <div id="wrap-weglot">
     <?php
-    if ( ! $weglot_options['has_first_settings'] && $weglot_options['show_box_first_settings'] ) :
+    // A Weglot 2 project can be connected before it has a language pair: keep the box (and its
+    // flag) until there is a translated page to visit.
+    if ( ! $weglot_options['has_first_settings'] && $weglot_options['show_box_first_settings'] && '' !== $first_target_language ) :
         $option_services->set_option_by_key( 'show_box_first_settings', false );
         ?>
         <div id="weglot-box-first-settings" class="weglot-box-overlay weglot-v2">
@@ -99,11 +101,9 @@ $saved_word_count = is_null( $saved_word_count ) ? 0 : (int) $saved_word_count;
 												 height="24" alt=""/></a>
                 <h3 class="weglot-box--title"><?php esc_html_e( 'Congrats! Your website is now multilingual.', 'weglot' ); ?></h3>
                 <p class="weglot-box--text"><?php esc_html_e( 'You can customize it and make other improvements like editing your translations in your Weglot Dashboard.', 'weglot' ); ?></p>
-				<?php if ($first_target_language !== '') : ?>
-					<a class="button button-primary weglot-visit-multilingual" href="<?php echo esc_url( untrailingslashit( home_url() ) . '/' . sanitize_key($first_target_language) . '/' ); ?>" target="_blank">
-						<?php esc_html_e( 'Visit my multilingual website', 'weglot' ); ?>
-					</a>
-				<?php endif; ?>
+				<a class="button button-primary weglot-visit-multilingual" href="<?php echo esc_url( untrailingslashit( home_url() ) . '/' . sanitize_key($first_target_language) . '/' ); ?>" target="_blank">
+					<?php esc_html_e( 'Visit my multilingual website', 'weglot' ); ?>
+				</a>
                 <iframe style="display: none" src="<?php echo esc_url( home_url() . '/' . $first_target_language . '/' ); ?>"></iframe>
                 </div>
         </div>

@@ -1,894 +1,1867 @@
-# Copyright (C) 2017 Remy B
-# This file is distributed under the same license as the Weglot Translate package.
-# Translators:
-# FX Bénard <fxb@wp-translations.org>, 2017
-# Derek Ashauer <derek@ashwebstudio.com>, 2017
-# Alessandro Curci <hantarex@gmail.com>, 2017
-# marco salvadori <marcosalvadori1965@gmail.com>, 2017
 msgid ""
 msgstr ""
-"Project-Id-Version: Weglot Translate 1.4.3\n"
-"Report-Msgid-Bugs-To: https://wp-translations.pro/\n"
-"POT-Creation-Date: 2020-04-27 15:55+0000\n"
-"PO-Revision-Date: 2020-04-27 16:02+0000\n"
-"Last-Translator: Weglot\n"
-"Language-Team: Italian\n"
-"Language: it_IT\n"
+"Project-Id-Version: Plugins - Translate WordPress with Weglot 2.0 &#8211; Multilingual AI Translation - Stable (latest release)\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/weglot\n"
+"POT-Creation-Date: 2026-10-29T18:14:38+00:00\n"
+"PO-Revision-Date: 2026-12-15 09:23+0000\n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Poedit-Basepath: ../\n"
-"X-Poedit-Bookmarks: \n"
-"X-Poedit-Country: United States\n"
-"X-Poedit-KeywordsList: __;_e;_x:1,2c;_ex:1,2c;_n:1,2;_nx:1,2,4c;_n_noop:1,2;"
-"_nx_noop:1,2,3c;esc_attr__;esc_html__;esc_attr_e;esc_html_e;esc_attr_x:1,2c;"
-"esc_html_x:1,2c;\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Textdomain-Support: yes\n"
-"X-Loco-Version: 2.3.3; wp-5.4"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.1.0\n"
 
-#: weglot.php:164
+#. Plugin Name of the plugin
+#: weglot.php src/widgets/class-widget-selector-weglot.php:21
+msgid "Weglot Translate"
+msgstr "Weglot Translate"
+
+#. Plugin URI of the plugin
+#: weglot.php
+msgid "https://www.weglot.com/integrations/wordpress-translation-plugin"
+msgstr "https://www.weglot.com/integrations/wordpress-translation-plugin"
+
+#. Description of the plugin
+#: weglot.php
+msgid "Translate your website into multiple languages in minutes without doing any coding. Fully SEO compatible."
+msgstr "Traduci il tuo sito in più lingue in pochi minuti senza scrivere alcun codice. Totalmente compatibile con la SEO."
+
+#. Author of the plugin
+#: weglot.php
+msgid "Weglot Translate team"
+msgstr "Il team di Weglot Translate"
+
+#. Author URI of the plugin
+#: weglot.php
+msgid "https://www.weglot.com/"
+msgstr "https://www.weglot.com/"
+
+#: src/actions/admin/class-admin-enqueue-weglot.php:125
+msgid "Changes saved!"
+msgstr "Modifiche salvate!"
+
+#: src/actions/admin/class-admin-enqueue-weglot.php:126
+msgid "Settings could not be saved."
+msgstr "Impossibile salvare le impostazioni."
+
+#: src/actions/admin/class-admin-enqueue-weglot.php:127
+msgid "Copied!"
+msgstr "Copiato!"
+
+#: src/actions/admin/class-admin-enqueue-weglot.php:128
+msgid "Checking..."
+msgstr "Verifica in corso..."
+
+#: src/actions/admin/class-admin-enqueue-weglot.php:129
+msgid "Connect Weglot"
+msgstr "Connetti Weglot"
+
+#: src/actions/admin/class-admin-enqueue-weglot.php:130
+msgid "Invalid API Key"
+msgstr "Chiave API non valida"
+
+#: src/actions/admin/class-admin-enqueue-weglot.php:131
+msgid "Error - Please try again"
+msgstr "Errore - Riprova"
+
+#: src/actions/admin/class-admin-enqueue-weglot.php:132
+msgid "Activating..."
+msgstr "Attivazione in corso..."
+
+#. translators: %s: name of the Weglot subscription plan, e.g. Starter.
+#: src/actions/admin/class-admin-enqueue-weglot.php:134
+#: templates/admin/v2/section/sidebar.php:39
 #, php-format
-msgid "%s Update Rollback"
-msgstr ""
+msgid "Plan %s"
+msgstr "Piano %s"
 
-#: src/helpers/class-helper-excluded-type.php:37
-msgid "URL starts with"
-msgstr ""
+#: src/actions/admin/class-customize-menu-weglot.php:118
+msgid "Weglot switcher"
+msgstr "Switcher Weglot"
 
-#: src/helpers/class-helper-excluded-type.php:39
-msgid "URL ends with"
-msgstr ""
+#: src/actions/admin/class-customize-menu-weglot.php:134
+msgid "Weglot Switcher"
+msgstr "Weglot Switcher"
 
-#: src/helpers/class-helper-excluded-type.php:41
-msgid "URL contains substring"
-msgstr ""
+#: src/actions/admin/class-customize-menu-weglot.php:145
+msgid "Add to menu"
+msgstr "Aggiungi al menu"
 
-#: src/helpers/class-helper-excluded-type.php:43
-msgid "URL is exactly"
-msgstr ""
+#: src/actions/admin/class-customize-menu-weglot.php:145
+msgid "Add to Menu"
+msgstr "Aggiungi al menu"
 
-#: src/helpers/class-helper-excluded-type.php:45
-msgid "URL matches regex"
-msgstr ""
+#: src/actions/admin/class-metabox-url-translate-weglot.php:78
+msgid "Weglot URL Translate"
+msgstr "URL di Weglot Translate"
 
-#: src/helpers/class-helper-menu-options-weglot.php:33
-msgid "Hide the current language"
-msgstr ""
+#. translators: %1$s and %2$s are opening and closing anchor tags for the
+#. "Translate URL slugs" link.
+#: src/actions/admin/class-metabox-url-translate-weglot.php:94
+#, php-format
+msgid "The translation URL feature is now available in your Weglot account (Requires Pro plan minimum) : %1$sTranslate URL slugs%2$s."
+msgstr "La funzione di traduzione degli URL è ora disponibile nel tuo account Weglot (richiede, come minimo, il piano Pro): %1$sTraduci gli slug dell'URL%2$s."
 
-#: src/helpers/class-helper-menu-options-weglot.php:37
-msgid "Show as dropdown (By default it's a list)"
-msgstr ""
+#: src/actions/admin/class-pages-weglot.php:118
+msgid "Plugin settings"
+msgstr "Impostazioni del plugin"
 
-#: src/helpers/class-helper-tabs-admin-weglot.php:63
+#: src/actions/admin/class-pages-weglot.php:134
+msgid "Weglot dashboard"
+msgstr "Bacheca Weglot"
+
+#: src/actions/admin/class-pages-weglot.php:153
+msgid "Edit with visual editor"
+msgstr "Modifica con l'editor visuale"
+
 #: src/actions/admin/class-plugin-links-weglot.php:38
+#: src/helpers/class-helper-tabs-admin-weglot.php:42
+#: templates/admin/v2/section/sidebar.php:16
 msgid "Settings"
-msgstr "Proprietà"
+msgstr "Impostazioni"
 
-#: src/helpers/class-helper-tabs-admin-weglot.php:67
+#: src/actions/class-abilities-weglot.php:93
+msgid "Weglot"
+msgstr ""
+
+#: src/actions/class-abilities-weglot.php:94
+msgid "Connect the site to a Weglot project and translate it."
+msgstr "Collega il sito a un progetto Weglot e traducilo."
+
+#: src/actions/class-abilities-weglot.php:116
+msgid "Set up Weglot"
+msgstr "Configura Weglot"
+
+#: src/actions/class-abilities-weglot.php:117
+msgid "Connects the site to the Weglot project of a private API key (sk_…) and completes the Weglot onboarding: checks the key against the Weglot API, saves it on the site and replaces the current Weglot connection (key, webhook, API domains), then saves the settings to the project and on the site. The admin then shows the Weglot dashboard, without the first-translation popup. The result's \"languages\" lists the project's destination languages and can be empty: a project can be created without one. Refuses to replace a different key already saved unless \"replace\" is true. Error \"weglot_invalid_api_key\" means nothing was saved; error \"weglot_api_unavailable\" means nothing was saved and the call can be retried later; error \"weglot_settings_not_saved\" means the key was saved but not the settings: call again with the same key to retry, unless its \"http_code\" is 401 or 403. Next, if \"languages\" is not empty, run \"weglot/request-first-translation\"; if it is empty, add a language with \"weglot/add-language\", which then requests the first translation itself."
+msgstr "Collega il sito al progetto Weglot associato a una chiave API privata (sk_…) e completa la procedura di configurazione iniziale di Weglot: verifica la chiave tramite l'API di Weglot, la salva nel sito e sostituisce la connessione Weglot corrente (chiave, webhook, domini API), salvando poi le impostazioni nel progetto e nel sito. Il pannello di amministrazione mostra quindi la dashboard di Weglot, senza la finestra modale della prima traduzione. Il campo \"languages\" del risultato elenca le lingue di destinazione del progetto e può essere vuoto: un progetto può infatti essere creato senza alcuna lingua. Rifiuta la sostituzione di una chiave diversa già salvata, a meno che \"replace\" non sia impostato su true. L'errore \"weglot_invalid_api_key\" indica che non è stato salvato nulla; l'errore \"weglot_api_unavailable\" indica che non è stato salvato nulla e che la chiamata può essere ripetuta in seguito; l'errore \"weglot_settings_not_saved\" indica che la chiave è stata salvata ma le impostazioni no: richiama utilizzando la stessa chiave per riprovare, a meno che \"http_code\" non sia 401 o 403. Successivamente, se \"languages\" non è vuoto, esegui \"weglot/request-first-translation\"; se è vuoto, aggiungi una lingua con \"weglot/add-language\", che provvederà a richiedere direttamente la prima traduzione."
+
+#: src/actions/class-abilities-weglot.php:124
+msgid "Weglot private API key of a Weglot 2 project."
+msgstr "Chiave API privata Weglot di un progetto Weglot 2."
+
+#: src/actions/class-abilities-weglot.php:130
+msgid "Replace a different key already saved on the site."
+msgstr "Sostituisci una chiave diversa già salvata sul sito."
+
+#: src/actions/class-abilities-weglot.php:135
+msgid "Enable multilingual search."
+msgstr "Attiva la ricerca multilingue."
+
+#: src/actions/class-abilities-weglot.php:139
+msgid "Translate AMP pages."
+msgstr "Traduci le pagine AMP."
+
+#: src/actions/class-abilities-weglot.php:143
+msgid "Translate the emails sent by the site."
+msgstr "Traduci le email inviate dal sito."
+
+#: src/actions/class-abilities-weglot.php:169
+msgid "Request the first translation"
+msgstr "Richiedi la prima traduzione"
+
+#: src/actions/class-abilities-weglot.php:170
+msgid "Loads the home page in the first destination language of the connected Weglot project, so it is translated. Status \"loaded\" means the page answered without a Weglot error, not that the words were confirmed in the project. Uses words from the project quota: run it right after weglot/setup when its \"languages\" is not empty. weglot/add-language already requests it when it adds the project's first language: after weglot/add-language, run it only when its \"first_translation\" status is \"pending\", or when the weglot/add-language call did not answer. Error \"weglot_no_destination_language\" (409) means the project has no destination language yet; Weglot lists a new language a few seconds after it is added: retry once after about 30 seconds."
+msgstr "Carica la home page nella prima lingua di destinazione del progetto Weglot collegato, in modo da tradurla. Lo stato \"loaded\" indica che la pagina ha risposto senza errori da parte di Weglot, non che le parole siano state confermate nel progetto. Utilizza le parole incluse nella quota del progetto: eseguilo subito dopo weglot/setup quando il relativo campo \"languages\" non è vuoto. weglot/add-language ne richiede già l'esecuzione quando aggiunge la prima lingua del progetto: dopo weglot/add-language, eseguilo solo se lo stato di \"first_translation\" è \"pending\", oppure se la chiamata a weglot/add-language non ha risposto. L'errore \"weglot_no_destination_language\" (409) indica che il progetto non ha ancora una lingua di destinazione; Weglot elenca una nuova lingua pochi secondi dopo la sua aggiunta: riprova una volta dopo circa 30 secondi."
+
+#: src/actions/class-abilities-weglot.php:203
+msgid "Invite the Weglot project owner"
+msgstr "Invita il proprietario del progetto Weglot"
+
+#: src/actions/class-abilities-weglot.php:204
+msgid "Sends an invitation to this email address to become Owner of the Weglot workspace of the connected project, so the site owner can manage it in the Weglot dashboard. A workspace takes a single owner invitation: send it once, with the right address. Status \"already_invited\" means the workspace already has an owner or a pending invitation, possibly for another address: this ability cannot change or resend it."
+msgstr "Invia un invito a questo indirizzo email per diventare Proprietario dello spazio di lavoro Weglot del progetto collegato, consentendo al proprietario del sito di gestirlo nella dashboard di Weglot. Uno spazio di lavoro accetta un solo invito per il proprietario: invialo una sola volta, con l'indirizzo corretto. Lo stato \"already_invited\" indica che lo spazio di lavoro dispone già di un proprietario o di un invito in sospeso, eventualmente per un altro indirizzo: questa funzione non può modificarlo né inviarlo nuovamente."
+
+#: src/actions/class-abilities-weglot.php:212
+msgid "Email address of the site owner."
+msgstr "Indirizzo e-mail del proprietario del sito."
+
+#: src/actions/class-abilities-weglot.php:243
+msgid "Error \"weglot_settings_rejected\" means Weglot refused the settings: nothing was changed and the same call will be refused again. Error \"weglot_settings_not_saved\" or \"weglot_settings_unavailable\" means nothing was changed: retry later."
+msgstr "L'errore \"weglot_settings_rejected\" indica che Weglot ha rifiutato le impostazioni: non è stata apportata alcuna modifica e la stessa chiamata verrà nuovamente rifiutata. Gli errori \"weglot_settings_not_saved\" o \"weglot_settings_unavailable\" indicano che non è stata apportata alcuna modifica: riprova più tardi."
+
+#: src/actions/class-abilities-weglot.php:248
+msgid "Set the automatic language redirection"
+msgstr "Imposta il reindirizzamento automatico della lingua"
+
+#. translators: %s: description of the settings errors.
+#: src/actions/class-abilities-weglot.php:250
+#, php-format
+msgid "Turns on or off the redirection of first-time visitors to the version of the site in their browser language, and sets the language used when the browser language is not translated (\"fallback\", the source or a destination language of the project; null removes it, omitted keeps it). %s"
+msgstr "Attiva o disattiva il reindirizzamento dei nuovi visitatori alla versione del sito nella lingua del loro browser e imposta la lingua utilizzata quando la lingua del browser non è tradotta (\"fallback\", la lingua di origine o una lingua di destinazione del progetto; null la rimuove, omesso la mantiene). %s"
+
+#: src/actions/class-abilities-weglot.php:257
+msgid "Redirect visitors to their browser language."
+msgstr "Reindirizza i visitatori alla lingua del loro browser."
+
+#: src/actions/class-abilities-weglot.php:261
+msgid "Language code used when the browser language is not translated, e.g. en."
+msgstr "Codice della lingua utilizzato quando la lingua del browser non è tradotta, ad es. en."
+
+#: src/actions/class-abilities-weglot.php:293
+msgid "Add custom CSS"
+msgstr "Aggiungi CSS personalizzato"
+
+#. translators: %s: description of the settings errors.
+#: src/actions/class-abilities-weglot.php:295
+#, php-format
+msgid "Adds CSS rules after the custom CSS of the Weglot project, for example to style the language switcher. The CSS already there, including what was added from the Weglot dashboard, is kept. Status \"unchanged\" means these rules were already there. The CSS cannot contain \"<\". Backslashes are removed the next time the Weglot settings are saved from the WordPress admin. %s"
+msgstr ""
+
+#: src/actions/class-abilities-weglot.php:302
+msgid "CSS rules to add."
+msgstr "Regole CSS da aggiungere."
+
+#: src/actions/class-abilities-weglot.php:335
+msgid "\"css\" is the CSS of the Weglot dashboard, \"front_css\" the CSS the site prints; they are normally the same. When \"css\" is empty, start the edit from \"front_css\": it is the CSS the site shows. CSS set on a single language switcher is not part of it."
+msgstr "\"css\" è il CSS della dashboard di Weglot, \"front_css\" è il CSS visualizzato dal sito; di norma coincidono. Quando \"css\" è vuoto, avvia la modifica da \"front_css\": è il CSS mostrato dal sito. Il CSS configurato su un singolo selettore di lingua non ne fa parte."
+
+#: src/actions/class-abilities-weglot.php:340
+msgid "Get the custom CSS"
+msgstr "Ottieni il CSS personalizzato"
+
+#. translators: %s: description of the two CSS fields.
+#: src/actions/class-abilities-weglot.php:342
+#, php-format
+msgid "Returns the custom CSS of the Weglot project, to edit it and send it back whole with \"weglot/set-custom-css\" and the \"version\" returned here. %s"
+msgstr "Restituisce il CSS personalizzato del progetto Weglot, per modificarlo e rinviarlo interamente con \"weglot/set-custom-css\" e la \"version\" qui restituita. %s"
+
+#: src/actions/class-abilities-weglot.php:371
+msgid "Replace the custom CSS"
+msgstr "Sostituisci il CSS personalizzato"
+
+#. translators: %s: description of the settings errors.
+#: src/actions/class-abilities-weglot.php:373
+#, php-format
+msgid "Replaces the whole custom CSS of the Weglot project with \"css\", both in the Weglot dashboard and in the CSS the site prints. Read it first with \"weglot/get-custom-css\" and pass the \"version\" it returned: error \"weglot_css_changed\" means the CSS changed since that read and nothing was written; read it again, redo the edit and send it again. Status \"unchanged\" means the CSS was already this. When the \"css\" read is empty, start the edit from \"front_css\": it is the CSS the site shows. CSS longer than 10000 characters cannot be sent: edit it from the Weglot dashboard. To remove all of it, use \"weglot/clear-custom-css\". CSS set on a single language switcher is kept. The CSS cannot contain \"<\". Backslashes are removed the next time the Weglot settings are saved from the WordPress admin. %s"
+msgstr ""
+
+#: src/actions/class-abilities-weglot.php:380
+msgid "The whole new custom CSS."
+msgstr "L'intero nuovo CSS personalizzato."
+
+#: src/actions/class-abilities-weglot.php:386
+msgid "The version returned by weglot/get-custom-css."
+msgstr "La versione restituita da weglot/get-custom-css."
+
+#: src/actions/class-abilities-weglot.php:423
+msgid "Remove the custom CSS"
+msgstr "Rimuovi il CSS personalizzato"
+
+#. translators: %s: description of the settings errors.
+#: src/actions/class-abilities-weglot.php:425
+#, php-format
+msgid "Removes the custom CSS of the Weglot project, both in the Weglot dashboard and in the CSS the site prints, including CSS added from the dashboard. CSS set on a single language switcher is kept. \"previous_css\" (dashboard) and \"previous_front_css\" (site) return what was removed, so it can be put back with \"weglot/add-custom-css\" (10000 characters at most, without \"<\"). Status \"unchanged\" means there was no CSS. %s"
+msgstr ""
+
+#: src/actions/class-abilities-weglot.php:481
+msgid "Add a language switcher"
+msgstr "Aggiungi un selettore di lingua"
+
+#. translators: %s: description of the settings errors.
+#: src/actions/class-abilities-weglot.php:483
+#, php-format
+msgid "Adds a language switcher to the site, after the switchers already set. \"template\" is the name of a switcher design, such as default, default_dropdown, toggle, bubble, skewed, horizontal_expand, vertical_expand, underline_edge or underline_full: error \"weglot_unknown_template\" lists the available names. \"location\" places it in the page: \"target\" is the CSS selector of the element it goes into, \"sibling\" the CSS selector of the child it goes before; without location it is placed at the bottom of the page. Each call adds one switcher. %s"
+msgstr "Aggiunge un selettore di lingua al sito, dopo i selettori già configurati. \"template\" è il nome del design del selettore, come default, default_dropdown, toggle, bubble, skewed, horizontal_expand, vertical_expand, underline_edge o underline_full: l'errore \"weglot_unknown_template\" elenca i nomi disponibili. \"location\" ne stabilisce la posizione nella pagina: \"target\" è il selettore CSS dell'elemento in cui viene inserito, \"sibling\" è il selettore CSS dell'elemento figlio prima del quale viene inserito; in assenza di indicazioni sulla posizione, viene inserito a fondo pagina. Ogni chiamata aggiunge un selettore. %s"
+
+#: src/actions/class-abilities-weglot.php:490
+msgid "Name of the switcher design."
+msgstr "Nome del design del selettore."
+
+#: src/actions/class-abilities-weglot.php:496
+msgid "Name of the switcher in the Weglot dashboard."
+msgstr "Nome del selettore nella dashboard di Weglot."
+
+#: src/actions/class-abilities-weglot.php:589
+msgid "The \"index\" of the switcher, as weglot/get-switchers returned it."
+msgstr "L'\"index\" del selettore, come restituito da weglot/get-switchers."
+
+#: src/actions/class-abilities-weglot.php:594
+msgid "The version returned by weglot/get-switchers, or by the last weglot/move-switcher or weglot/remove-switcher call."
+msgstr "La versione restituita da weglot/get-switchers, o dall'ultima chiamata weglot/move-switcher o weglot/remove-switcher."
+
+#: src/actions/class-abilities-weglot.php:598
+msgid "Error \"weglot_switchers_changed\" means the switchers changed since that read and nothing was written: it returns the current \"switchers\" and \"version\"; pick the switcher again from them. It can also come right after a write, if Weglot stored the list differently: pick again from the list it returns. Error \"weglot_unknown_switcher\" means no switcher has this index."
+msgstr "L'errore \"weglot_switchers_changed\" indica che i selettori sono stati modificati dopo la lettura e che non è stato scritto alcun dato: restituisce i valori correnti di \"switchers\" e \"version\"; seleziona nuovamente il selettore da essi. Può verificarsi anche subito dopo un'operazione di scrittura se Weglot ha memorizzato l'elenco in modo differente: effettua una nuova selezione dall'elenco restituito. L'errore \"weglot_unknown_switcher\" indica che nessun selettore corrisponde a questo indice."
+
+#: src/actions/class-abilities-weglot.php:603
+msgid "List the language switchers"
+msgstr "Elenca i selettori di lingua"
+
+#: src/actions/class-abilities-weglot.php:604
+msgid "Returns the language switchers of the Weglot project, in order, each with the \"index\" that weglot/remove-switcher and weglot/move-switcher take, and the \"version\" of the list they need. \"template\" is the name of the switcher design. A switcher without \"location\", or with an empty \"target\", is at the bottom of the page. With no switcher, the site shows the default switcher at the bottom of the page."
+msgstr "Restituisce i selettori di lingua del progetto Weglot, in ordine, ciascuno con l'\"index\" richiesto da weglot/remove-switcher e weglot/move-switcher e la \"version\" dell'elenco necessaria. \"template\" è il nome del design del selettore. Un selettore privo di \"location\" o con \"target\" vuoto viene posizionato in fondo alla pagina. In assenza di selettori, il sito mostra il selettore predefinito in fondo alla pagina."
+
+#: src/actions/class-abilities-weglot.php:632
+msgid "Remove a language switcher"
+msgstr "Rimuovi un selettore di lingua"
+
+#. translators: 1: description of the list errors, 2: description of the
+#. settings errors.
+#: src/actions/class-abilities-weglot.php:634
+#, php-format
+msgid "Removes one language switcher from the site. Read the list first with weglot/get-switchers and pass the \"index\" of the switcher and the \"version\" of the list. Returns the switcher removed, for information, and the new list with its \"version\": the indexes after the removed one go down by one. When no switcher is left, the site shows the default switcher at the bottom of the page (\"default_switcher_shown\"). %1$s %2$s"
+msgstr "Rimuove un selettore di lingua dal sito. Leggi prima l'elenco con weglot/get-switchers e passa l'\"index\" del selettore e la \"version\" dell'elenco. Restituisce il selettore rimosso, a titolo informativo, e il nuovo elenco con la relativa \"version\": gli indici successivi a quello rimosso scalano di uno. Quando non rimane alcun selettore, il sito mostra il selettore predefinito in fondo alla pagina (\"default_switcher_shown\"). %1$s %2$s"
+
+#: src/actions/class-abilities-weglot.php:671
+msgid "Move a language switcher"
+msgstr "Sposta un selettore di lingua"
+
+#. translators: 1: description of the list errors, 2: description of the
+#. settings errors.
+#: src/actions/class-abilities-weglot.php:673
+#, php-format
+msgid "Moves one language switcher to another place in the page; its design, options and colors are kept. Read the list first with weglot/get-switchers and pass the \"index\" of the switcher and the \"version\" of the list. \"location\" is the new place: \"target\" is the CSS selector of the element it goes into, \"sibling\" the CSS selector of the child it goes before; without location it goes to the bottom of the page. Status \"unchanged\" means it was already there. The \"version\" it returns can be passed to the next call without reading the list again. %1$s %2$s"
+msgstr "Sposta un selettore di lingua in un'altra posizione all'interno della pagina, mantenendone design, opzioni e colori. Leggi prima l'elenco con weglot/get-switchers e passa l'\"index\" del selettore e la \"version\" dell'elenco. \"location\" indica la nuova posizione: \"target\" è il selettore CSS dell'elemento in cui viene inserito, \"sibling\" è il selettore CSS dell'elemento figlio prima del quale viene inserito; in assenza di indicazioni sulla posizione, viene collocato a fondo pagina. Lo stato \"unchanged\" indica che si trovava già in tale posizione. Il valore \"version\" restituito può essere passato alla chiamata successiva senza dover rileggere l'elenco. %1$s %2$s"
+
+#: src/actions/class-abilities-weglot.php:717
+msgid "Error \"weglot_rule_not_allowed\" means the project key of this site cannot make this change: ask the site owner to do it from the Weglot dashboard or to contact Weglot support. Error \"weglot_rule_rejected\" means Weglot refused it and the same call will be refused again. Visitors may see a change only after up to five minutes."
+msgstr "L'errore \"weglot_rule_not_allowed\" indica che la chiave del progetto di questo sito non dispone dei permessi per apportare tale modifica: chiedi al proprietario del sito di effettuarla dalla dashboard di Weglot o di contattare l'assistenza di Weglot. L'errore \"weglot_rule_rejected\" indica che Weglot ha rifiutato l'operazione e che la stessa chiamata verrà nuovamente rifiutata. I visitatori potrebbero visualizzare le modifiche solo dopo un intervallo fino a cinque minuti."
+
+#. translators: %s: description of the errors every rule ability shares.
+#: src/actions/class-abilities-weglot.php:719
+#, php-format
+msgid "Status \"already_present\" means the rule was already there and was kept as it is; when \"matches_request\" is false its settings differ from the request: change it with the matching update ability. Error \"weglot_settings_unavailable\" means nothing was created, and \"weglot_rule_not_saved\" that the rule may not have been saved: retry later; a rule that was saved comes back as \"already_present\". %s"
+msgstr "Lo stato \"already_present\" indica che la regola era già presente ed è stata mantenuta così com'è; quando \"matches_request\" è false, le sue impostazioni differiscono dalla richiesta: modificala con la funzione di aggiornamento corrispondente. L'errore \"weglot_settings_unavailable\" indica che non è stato creato alcun elemento, mentre \"weglot_rule_not_saved\" che la regola potrebbe non essere stata salvata: riprova più tardi; una regola salvata viene restituita come \"already_present\". %s"
+
+#. translators: %s: description of the errors every rule ability shares.
+#: src/actions/class-abilities-weglot.php:721
+#, php-format
+msgid "Only the fields given are changed. Error \"weglot_rule_not_found\" means the project has no such rule: read them again with weglot/get-translation-rules. Error \"weglot_rule_not_saved\" means the change may not have been saved: retry later. %s"
+msgstr "Vengono modificati soltanto i campi forniti. L'errore \"weglot_rule_not_found\" indica che tale regola non esiste nel progetto: rileggile con weglot/get-translation-rules. L'errore \"weglot_rule_not_saved\" indica che la modifica potrebbe non essere stata salvata: riprova più tardi. %s"
+
+#. translators: %s: description of the errors every rule ability shares.
+#: src/actions/class-abilities-weglot.php:723
+#, php-format
+msgid "Status \"already_absent\" means the project had no such rule: it was already removed, or never existed. Error \"weglot_rule_not_saved\" means the rule may not have been removed: retry later. %s"
+msgstr "Lo stato \"already_absent\" indica che il progetto non conteneva tale regola: è già stata rimossa o non è mai esistita. L'errore \"weglot_rule_not_saved\" indica che la regola potrebbe non essere stata rimossa: riprova più tardi. %s"
+
+#: src/actions/class-abilities-weglot.php:726
+msgid "Id of the rule, from weglot/get-translation-rules or the add ability."
+msgstr "Id della regola, ottenuto da weglot/get-translation-rules o dalla funzione di aggiunta."
+
+#: src/actions/class-abilities-weglot.php:776
+msgid "Path or part of a path, e.g. /checkout; a regular expression with MATCH_REGEX."
+msgstr "Percorso o parte di un percorso, ad es. /checkout; un'espressione regolare con MATCH_REGEX."
+
+#: src/actions/class-abilities-weglot.php:783
+msgid "How the path is compared with value. The NOT_ types exclude every page that does not match."
+msgstr "Modalità di confronto tra il percorso e il valore. I tipi NOT_ escludono ogni pagina che non corrisponde."
+
+#: src/actions/class-abilities-weglot.php:788
+msgid "Target language codes the exclusion applies to; empty, or omitted when adding: every language."
+msgstr "Codici delle lingue di destinazione a cui si applica l'esclusione; vuoto o omesso durante l'aggiunta: tutte le lingue."
+
+#: src/actions/class-abilities-weglot.php:802
+msgid "Get the languages and exclusions"
+msgstr "Ottieni le lingue e le esclusioni"
+
+#: src/actions/class-abilities-weglot.php:803
+msgid "Returns the source language, the target languages (a language that is not published is translated but hidden from visitors), the excluded blocks and the excluded paths of the Weglot project, each with the \"id\" the update and remove abilities take. Read it before adding, changing or removing a rule. Error \"weglot_settings_unavailable\" means the project could not be read: retry later."
+msgstr "Restituisce la lingua di origine, le lingue di destinazione (una lingua non pubblicata è tradotta ma nascosta ai visitatori), i blocchi esclusi e i percorsi esclusi del progetto Weglot, ciascuno con l'\"id\" richiesto dalle funzioni di aggiornamento e rimozione. Consultalo prima di aggiungere, modificare o rimuovere una regola. L'errore \"weglot_settings_unavailable\" indica che non è stato possibile leggere il progetto: riprova più tardi."
+
+#: src/actions/class-abilities-weglot.php:842
+msgid "Get links to the Weglot dashboard"
+msgstr "Ottieni i link alla dashboard di Weglot"
+
+#: src/actions/class-abilities-weglot.php:843
+msgid "Returns links to the Weglot dashboard of the connected project, to open in a browser where the user is logged in to Weglot (they carry no credentials): \"dashboard\" is the list of languages; for each target language (from weglot/get-translation-rules, hidden ones included), \"translations\" lists its translations and \"visual_editor\" opens the visual editor on a page translated into it. \"url\" chooses that page: a page of this site in its source language, as a path (e.g. /about/) or a full URL on this site; the home page by default. \"visual_editor\" is null when the site cannot build the translated page: the language was added a few seconds ago (retry in about 30 seconds), the page is excluded from translation or unpublished in this language, or the language is hidden and the caller is not an administrator. Error \"weglot_dashboard_unavailable\" means Weglot did not return the project or workspace name: retry in a few minutes."
+msgstr "Restituisce i collegamenti alla dashboard di Weglot del progetto collegato, da aprire in un browser in cui l'utente ha effettuato l'accesso a Weglot (non contengono credenziali): \"dashboard\" è l'elenco delle lingue; per ciascuna lingua di destinazione (da weglot/get-translation-rules, incluse quelle nascoste), \"translations\" elenca le relative traduzioni e \"visual_editor\" apre l'editor visivo su una pagina tradotta in tale lingua. \"url\" seleziona tale pagina: una pagina del sito nella lingua di origine, come percorso (es. /about/) o come URL completo del sito; la home page per impostazione predefinita. \"visual_editor\" è null quando il sito non è in grado di compilare la pagina tradotta: la lingua è stata aggiunta da pochi secondi (riprova tra circa 30 secondi), la pagina è esclusa dalla traduzione o non pubblicata in questa lingua, oppure la lingua è nascosta e il chiamante non è un amministratore. L'errore \"weglot_dashboard_unavailable\" indica che Weglot non ha restituito il nome del progetto o dello spazio di lavoro: riprova tra qualche minuto."
+
+#: src/actions/class-abilities-weglot.php:850
+msgid "Page of this site, in its source language, to open in the visual editor: a path or a full URL. Default: the home page."
+msgstr "Pagina di questo sito, nella lingua originale, da aprire nell'editor visivo: un percorso o un URL completo. Impostazione predefinita: la home page."
+
+#: src/actions/class-abilities-weglot.php:896
+msgid "Add a target language"
+msgstr "Aggiungi una lingua di destinazione"
+
+#. translators: 1: description of the create-only rules and their errors, 2:
+#. seconds spent waiting for the new language, 3: seconds the home page load
+#. can take.
+#: src/actions/class-abilities-weglot.php:898
+#, php-format
+msgid "Adds a language the site is translated into. \"language\" is a Weglot language code, e.g. es or pt-br. A published language (the default) shows in the language switcher and is indexed right away, and its pages start using the word quota; \"published\": false adds it hidden from visitors. Error \"weglot_plan_limit\" means the Weglot plan allows no more languages. Error \"weglot_unknown_language\" means Weglot does not know this language code. When the project had no language, the ability also requests the first translation: it waits up to %2$d seconds for Weglot to list the language, then loads the translated home page, which can take up to %3$d more seconds. \"first_translation\" gives its status: \"loaded\"; \"error\" (the language exists: retry with \"weglot/request-first-translation\"); or \"pending\" when Weglot did not list the language in time: run \"weglot/request-first-translation\" about 30 seconds later. If the call did not answer, check the language with \"weglot/get-translation-rules\", then run \"weglot/request-first-translation\". %1$s"
+msgstr "Aggiunge una lingua in cui tradurre il sito. \"language\" è un codice lingua di Weglot, ad es. es o pt-br. Una lingua pubblicata (opzione predefinita) è visibile nel selettore di lingua, viene indicizzata immediatamente e le relative pagine iniziano a consumare la quota parole; \"published\": false la aggiunge nascondendola ai visitatori. L'errore \"weglot_plan_limit\" indica che il piano Weglot non consente altre lingue. L'errore \"weglot_unknown_language\" indica che Weglot non riconosce questo codice lingua. Quando il progetto non ha ancora una lingua, la funzionalità richiede anche la prima traduzione: attende fino a %2$d secondi che Weglot registri la lingua, quindi carica la home page tradotta, operazione che può richiedere fino ad altri %3$d secondi. \"first_translation\" ne indica lo stato: \"loaded\"; \"error\" (la lingua esiste: riprova con \"weglot/request-first-translation\"); oppure \"pending\" se Weglot non registra la lingua in tempo utile: esegui \"weglot/request-first-translation\" dopo circa 30 secondi. Se la chiamata non risponde, controlla la lingua con \"weglot/get-translation-rules\", poi esegui \"weglot/request-first-translation\". %1$s"
+
+#: src/actions/class-abilities-weglot.php:905
+msgid "Weglot language code, e.g. es."
+msgstr "Codice lingua Weglot, ad es. es."
+
+#: src/actions/class-abilities-weglot.php:910
+msgid "Show the language to visitors. Default true."
+msgstr "Mostra la lingua ai visitatori. Impostazione predefinita: true."
+
+#: src/actions/class-abilities-weglot.php:946
+msgid "Exclude a block from translation"
+msgstr "Escludi un blocco dalla traduzione"
+
+#. translators: %s: description of the create-only rules and their errors.
+#: src/actions/class-abilities-weglot.php:948
+#, php-format
+msgid "Leaves the elements matching a CSS selector untranslated on every page, e.g. .no-translate or #brand-name. \"description\" is an optional plain-text note shown in the Weglot dashboard. A rule already there is matched on its selector. %s"
+msgstr "Mantiene non tradotti gli elementi corrispondenti a un selettore CSS su ogni pagina, ad es. .no-translate o #brand-name. \"description\" è una nota facoltativa in testo normale mostrata nella dashboard di Weglot. Se una regola è già presente, la corrispondenza viene verificata in base al suo selettore. %s"
+
+#: src/actions/class-abilities-weglot.php:955
+msgid "CSS selector of the elements to leave untranslated."
+msgstr "Selettore CSS degli elementi da non tradurre."
+
+#: src/actions/class-abilities-weglot.php:962
+msgid "Plain-text note shown in the Weglot dashboard."
+msgstr "Nota in testo normale mostrata nella dashboard di Weglot."
+
+#: src/actions/class-abilities-weglot.php:987
+msgid "Exclude pages from translation"
+msgstr "Escludi pagine dalla traduzione"
+
+#. translators: %s: description of the create-only rules and their errors.
+#: src/actions/class-abilities-weglot.php:989
+#, php-format
+msgid "Leaves untranslated the pages whose path (e.g. /checkout) matches \"value\" according to \"type\". Prefer IS_EXACTLY or START_WITH: the NOT_ types exclude every page whose path does not match, usually most of the site. \"languages\" limits the exclusion to these target languages, every language when omitted. \"exclusion_behavior\" is what a visitor gets on a translated URL of such a page: REDIRECT (default) to the original page, NOT_TRANSLATED the page untranslated, NOT_FOUND a 404. \"language_button_displayed\" keeps the language switcher on these pages (default false). A rule already there is matched on type and value. %s"
+msgstr "Mantiene non tradotte le pagine il cui percorso (ad es. /checkout) corrisponde a \"value\" in base a \"type\". È preferibile utilizzare IS_EXACTLY o START_WITH: i tipi NOT_ escludono ogni pagina il cui percorso non corrisponde, ovvero in genere la maggior parte del sito. \"languages\" limita l'esclusione a queste lingue di destinazione; se omesso, si applica a tutte le lingue. \"exclusion_behavior\" definisce ciò che viene mostrato a un visitatore all'URL tradotto di tale pagina: REDIRECT (predefinito) reindirizza alla pagina originale, NOT_TRANSLATED mostra la pagina non tradotta, NOT_FOUND restituisce un errore 404. \"language_button_displayed\" mantiene il selettore di lingua su queste pagine (impostazione predefinita: false). Se una regola è già presente, la corrispondenza viene verificata in base a type e value. %s"
+
+#: src/actions/class-abilities-weglot.php:1034
+msgid "Weglot language code of a target language, e.g. es."
+msgstr "Codice lingua Weglot di una lingua di destinazione, ad es. es."
+
+#: src/actions/class-abilities-weglot.php:1041
+msgid "Show or hide a target language"
+msgstr "Mostra o nascondi una lingua di destinazione"
+
+#. translators: %s: description of the update errors.
+#: src/actions/class-abilities-weglot.php:1043
+#, php-format
+msgid "Publishes a target language (\"published\": true: it shows in the language switcher and is indexed) or hides it from visitors (\"published\": false: still translated, can be previewed). Error \"weglot_language_is_fallback\" means visitors are redirected to this language: choose another fallback with weglot/set-auto-switch first. %s"
+msgstr "Pubblica una lingua di destinazione (\"published\": true: viene visualizzata nel selettore di lingua ed è indicizzata) o la nasconde ai visitatori (\"published\": false: rimane tradotta, è possibile visualizzarla in anteprima). L'errore \"weglot_language_is_fallback\" indica che i visitatori vengono reindirizzati a questa lingua: seleziona prima un'altra lingua di fallback con weglot/set-auto-switch. %s"
+
+#: src/actions/class-abilities-weglot.php:1071
+msgid "Remove a target language"
+msgstr "Rimuovi una lingua di destinazione"
+
+#. translators: %s: description of the removal errors.
+#: src/actions/class-abilities-weglot.php:1073
+#, php-format
+msgid "Removes a target language: the site is no longer translated into it and its translated URLs stop working. Its translations are kept by Weglot, and the site owner can enable it again from the Weglot dashboard. To only hide it from visitors, use weglot/update-language with \"published\": false. Error \"weglot_language_is_fallback\" means visitors are redirected to this language: choose another fallback with weglot/set-auto-switch first. %s"
+msgstr "Rimuove una lingua di destinazione: il sito non viene più tradotto in tale lingua e i relativi URL tradotti smettono di funzionare. Le traduzioni vengono conservate da Weglot e il proprietario del sito può riabilitarla dalla dashboard di Weglot. Per nasconderla semplicemente ai visitatori, utilizza weglot/update-language con \"published\": false. L'errore \"weglot_language_is_fallback\" indica che i visitatori vengono reindirizzati a questa lingua: seleziona prima un'altra lingua di fallback con weglot/set-auto-switch. %s"
+
+#: src/actions/class-abilities-weglot.php:1098
+msgid "Change an excluded block"
+msgstr "Modifica un blocco escluso"
+
+#. translators: %s: description of the update errors.
+#: src/actions/class-abilities-weglot.php:1100
+#, php-format
+msgid "Changes the CSS selector or the note of an excluded block. \"description\": null or \"\" removes the note. %s"
+msgstr "Modifica il selettore CSS o la nota di un blocco escluso. \"description\": null o \"\" rimuove la nota. %s"
+
+#: src/actions/class-abilities-weglot.php:1137
+msgid "Remove an excluded block"
+msgstr "Rimuovi un blocco escluso"
+
+#. translators: %s: description of the removal errors.
+#: src/actions/class-abilities-weglot.php:1139
+#, php-format
+msgid "Removes an excluded block: its elements are translated again. %s"
+msgstr "Rimuove un blocco escluso: i suoi elementi vengono nuovamente tradotti. %s"
+
+#: src/actions/class-abilities-weglot.php:1164
+msgid "Change an excluded path"
+msgstr "Modifica un percorso escluso"
+
+#. translators: %s: description of the update errors.
+#: src/actions/class-abilities-weglot.php:1166
+#, php-format
+msgid "Changes an excluded path; the fields mean the same as in weglot/add-excluded-path. Careful: \"languages\": [] extends the exclusion to every language, and a NOT_ type excludes every page whose path does not match, usually most of the site. %s"
+msgstr "Modifica un percorso escluso; i campi hanno lo stesso significato di weglot/add-excluded-path. Attenzione: \"languages\": [] estende l'esclusione a tutte le lingue, e un tipo NOT_ esclude ogni pagina il cui percorso non corrisponde, ovvero in genere la maggior parte del sito. %s"
+
+#: src/actions/class-abilities-weglot.php:1191
+msgid "Remove an excluded path"
+msgstr "Rimuovi un percorso escluso"
+
+#. translators: %s: description of the removal errors.
+#: src/actions/class-abilities-weglot.php:1193
+#, php-format
+msgid "Removes an excluded path: its pages are translated again. %s"
+msgstr "Rimuove un percorso escluso: le sue pagine vengono nuovamente tradotte. %s"
+
+#: src/actions/class-abilities-weglot.php:1307
+msgid "The Weglot API key is set by the WEGLOT_API_KEY_PRIVATE constant and cannot be changed."
+msgstr "La chiave API di Weglot è definita dalla costante WEGLOT_API_KEY_PRIVATE e non può essere modificata."
+
+#: src/actions/class-abilities-weglot.php:1315
+#: src/actions/class-abilities-weglot.php:2925
+msgid "The site is connected to a Weglot 1 project; change it from the Weglot settings screen."
+msgstr "Il sito è collegato a un progetto Weglot 1; modificalo dalla schermata delle impostazioni di Weglot."
+
+#: src/actions/class-abilities-weglot.php:1319
+msgid "The site is already connected to another Weglot project. Pass \"replace\": true to replace its key."
+msgstr "Il sito è già collegato a un altro progetto Weglot. Invia \"replace\": true per sostituirne la chiave."
+
+#: src/actions/class-abilities-weglot.php:1339
+msgid "The Weglot API could not be reached to check the key: nothing was saved. Retry later."
+msgstr "Impossibile raggiungere l'API di Weglot per verificare la chiave: nessun dato è stato salvato. Riprova più tardi."
+
+#: src/actions/class-abilities-weglot.php:1341
+msgid "The Weglot API key is invalid."
+msgstr "La chiave API di Weglot non è valida."
+
+#: src/actions/class-abilities-weglot.php:1374
+msgid "The API key was saved but the settings could not be saved to the Weglot project. Run this ability again with the same key."
+msgstr "La chiave API è stata salvata, ma non è stato possibile salvare le impostazioni nel progetto Weglot. Esegui nuovamente questa funzione con la stessa chiave."
+
+#: src/actions/class-abilities-weglot.php:1401
+msgid "The Weglot project has no destination language yet. Weglot lists a new language a few seconds after it is added: retry once after about 30 seconds."
+msgstr "Il progetto Weglot non ha ancora alcuna lingua di destinazione. Weglot elenca una nuova lingua pochi secondi dopo la sua aggiunta: riprova una volta dopo circa 30 secondi."
+
+#: src/actions/class-abilities-weglot.php:1458
+msgid "The fallback language must be the source language or a published destination language of the Weglot project."
+msgstr "La lingua di fallback deve essere la lingua di origine o una lingua di destinazione pubblicata del progetto Weglot."
+
+#: src/actions/class-abilities-weglot.php:1596
+msgid "The custom CSS changed since it was read: nothing was written. Read it again with weglot/get-custom-css, redo the edit and send it again."
+msgstr "Il CSS personalizzato è stato modificato dopo l'ultima lettura: nessuna modifica salvata. Rileggilo con weglot/get-custom-css, ripeti la modifica e invialo di nuovo."
+
+#: src/actions/class-abilities-weglot.php:1696
+msgid "The list of switcher designs could not be read: nothing was changed. Retry later."
+msgstr "Impossibile leggere l'elenco dei design del selettore: nessuna modifica apportata. Riprova più tardi."
+
+#: src/actions/class-abilities-weglot.php:1704
+msgid "This switcher design does not exist."
+msgstr "Questo design del selettore non esiste."
+
+#: src/actions/class-abilities-weglot.php:1947
+msgid "The language switchers changed since they were read: nothing was written. Pick the switcher again from the current list."
+msgstr "I selettori di lingua sono stati modificati dopo l'ultima lettura: nessuna modifica salvata. Seleziona nuovamente il selettore dall'elenco attuale."
+
+#: src/actions/class-abilities-weglot.php:1961
+msgid "No language switcher has this index."
+msgstr "Nessun selettore di lingua ha questo indice."
+
+#: src/actions/class-abilities-weglot.php:2128
+msgid "Weglot did not return the name of the project or of its workspace: retry in a few minutes."
+msgstr "Weglot non ha restituito il nome del progetto o della relativa area di lavoro: riprova tra qualche minuto."
+
+#. translators: %s: host name of the site.
+#: src/actions/class-abilities-weglot.php:2188
+#, php-format
+msgid "Give a page of this site in its source language: a path such as /about/, or a full URL on %s."
+msgstr "Indica una pagina di questo sito nella relativa lingua originale: un percorso come /about/ o un URL completo su %s."
+
+#: src/actions/class-abilities-weglot.php:2280
+msgid "Give the code of the language to add, e.g. es."
+msgstr "Inserisci il codice della lingua da aggiungere, ad es. es."
+
+#: src/actions/class-abilities-weglot.php:2283
+msgid "This is the source language of the Weglot project: the site cannot be translated into it."
+msgstr "Questa è la lingua di origine del progetto Weglot: il sito non può essere tradotto in questa lingua."
+
+#: src/actions/class-abilities-weglot.php:2396
+#: src/services/class-project-rules-service-weglot.php:176
+msgid "Give the CSS selector of the elements to leave untranslated."
+msgstr "Inserisci il selettore CSS degli elementi da non tradurre."
+
+#: src/actions/class-abilities-weglot.php:2402
+#: src/services/class-project-rules-service-weglot.php:184
+msgid "The description must be plain text, without \"<\"."
+msgstr ""
+
+#: src/actions/class-abilities-weglot.php:2494
+msgid "Give \"published\": true to show the language to visitors, false to hide it."
+msgstr "Imposta \"published\": true per mostrare la lingua ai visitatori, false per nasconderla."
+
+#: src/actions/class-abilities-weglot.php:2513
+msgid "The Weglot project has no such target language. Read them with weglot/get-translation-rules."
+msgstr "Il progetto Weglot non include tale lingua di destinazione. Verificale con weglot/get-translation-rules."
+
+#: src/actions/class-abilities-weglot.php:2527
+msgid "Weglot did not apply the change: read the rules again with weglot/get-translation-rules."
+msgstr "Weglot non ha applicato la modifica: leggi nuovamente le regole con weglot/get-translation-rules."
+
+#: src/actions/class-abilities-weglot.php:2606
+msgid "Give the \"selector\" or the \"description\" to change."
+msgstr "Fornisci il \"selector\" o la \"description\" da modificare."
+
+#: src/actions/class-abilities-weglot.php:2669
+msgid "Give at least one field of the excluded path to change."
+msgstr "Indica almeno un campo da modificare per il percorso escluso."
+
+#: src/actions/class-abilities-weglot.php:2702
+msgid "Weglot did not confirm the change: read the rules again with weglot/get-translation-rules."
+msgstr "Weglot non ha confermato la modifica: leggi nuovamente le regole con weglot/get-translation-rules."
+
+#: src/actions/class-abilities-weglot.php:2760
+msgid "Weglot has no rule of this kind with this id: nothing was removed. Check the id with weglot/get-translation-rules."
+msgstr "Weglot non ha alcuna regola di questo tipo con questo ID: non è stato rimosso nulla. Verifica l'ID con weglot/get-translation-rules."
+
+#: src/actions/class-abilities-weglot.php:2855
+msgid "nothing was added"
+msgstr "non è stato aggiunto nulla"
+
+#: src/actions/class-abilities-weglot.php:2855
+msgid "nothing was changed"
+msgstr "nessuna modifica apportata"
+
+#. translators: %s: "nothing was added" or "nothing was changed".
+#: src/actions/class-abilities-weglot.php:2859
+#, php-format
+msgid "The Weglot plan of this project allows no more languages: %s."
+msgstr "Il piano Weglot di questo progetto non consente ulteriori lingue: %s."
+
+#: src/actions/class-abilities-weglot.php:2862
+msgid "Weglot does not know this language code: nothing was added."
+msgstr "Weglot non riconosce questo codice lingua: non è stato aggiunto nulla."
+
+#: src/actions/class-abilities-weglot.php:2865
+msgid "The Weglot project has no rule with this id: it was removed or never existed. Read the rules again with weglot/get-translation-rules."
+msgstr "Il progetto Weglot non contiene alcuna regola con questo ID: è stata rimossa o non è mai esistita. Rileggi le regole con weglot/get-translation-rules."
+
+#: src/actions/class-abilities-weglot.php:2869
+msgid "The Weglot project key of this site cannot create this kind of rule: nothing was added. Ask the site owner to add it from the Weglot dashboard or to contact Weglot support."
+msgstr "La chiave del progetto Weglot di questo sito non può creare questo tipo di regola: nessun elemento aggiunto. Chiedi al proprietario del sito di aggiungerla dalla dashboard di Weglot o di contattare l'assistenza Weglot."
+
+#: src/actions/class-abilities-weglot.php:2870
+msgid "The Weglot project key of this site cannot change or remove rules: nothing was changed. Ask the site owner to do it from the Weglot dashboard or to contact Weglot support."
+msgstr "La chiave del progetto Weglot di questo sito non può modificare o rimuovere regole: nessuna modifica apportata. Chiedi al proprietario del sito di procedere dalla dashboard di Weglot o di contattare l'assistenza Weglot."
+
+#. translators: %s: "nothing was added" or "nothing was changed".
+#: src/actions/class-abilities-weglot.php:2875
+#, php-format
+msgid "Weglot refused this rule: %s, and the same call will be refused again."
+msgstr "Weglot ha rifiutato questa regola: %s, e la stessa chiamata verrà rifiutata nuovamente."
+
+#: src/actions/class-abilities-weglot.php:2879
+msgid "The rule may not have been saved to Weglot: retry later. A rule that was saved comes back as \"already_present\"."
+msgstr "La regola potrebbe non essere stata salvata su Weglot: riprova più tardi. Una regola salvata viene restituita come \"already_present\"."
+
+#: src/actions/class-abilities-weglot.php:2880
+msgid "The change may not have been saved to Weglot: retry later, the same change can be sent again."
+msgstr "La modifica potrebbe non essere stata salvata su Weglot: riprova più tardi, è possibile inviare nuovamente la stessa modifica."
+
+#: src/actions/class-abilities-weglot.php:2881
+msgid "The rule may not have been removed from Weglot: retry later. A rule already removed comes back as \"already_absent\"."
+msgstr "La regola potrebbe non essere stata rimossa da Weglot: riprova più tardi. Una regola già rimossa viene restituita come \"already_absent\"."
+
+#: src/actions/class-abilities-weglot.php:2921
+msgid "The site is not connected to a Weglot project: run weglot/setup first."
+msgstr "Il sito non è collegato a un progetto Weglot: esegui prima weglot/setup."
+
+#: src/actions/class-abilities-weglot.php:2938
+msgid "The Weglot project settings could not be read: nothing was changed. Retry later."
+msgstr "Impossibile leggere le impostazioni del progetto Weglot: nessuna modifica apportata. Riprova più tardi."
+
+#: src/actions/class-abilities-weglot.php:2971
+msgid "Weglot refused these settings: nothing was changed, and the same call will be refused again."
+msgstr "Weglot ha rifiutato queste impostazioni: non è stata apportata alcuna modifica e la stessa chiamata verrà rifiutata nuovamente."
+
+#: src/actions/class-abilities-weglot.php:2976
+msgid "The settings could not be saved to Weglot: nothing was changed. Retry later, unless \"http_code\" is 401 or 403."
+msgstr "Impossibile salvare le impostazioni su Weglot: nessuna modifica apportata. Riprova più tardi, a meno che \"http_code\" non sia 401 o 403."
+
+#: src/actions/class-abilities-weglot.php:3045
+msgid "The CSS must not be empty and cannot contain \"<\"."
+msgstr ""
+
+#: src/actions/class-abilities-weglot.php:3172
+msgid "This ability cannot be run from this IP address."
+msgstr "Questa funzionalità non può essere eseguita da questo indirizzo IP."
+
+#. translators: %d: seconds to wait before the next call.
+#: src/actions/class-abilities-weglot.php:3243
+#, php-format
+msgid "Too many calls to this ability: retry in %d seconds."
+msgstr "Troppe chiamate a questa funzionalità: riprova tra %d secondi."
+
+#: src/actions/front/class-front-menu-weglot.php:151
+msgid "Choose your language"
+msgstr "Scegli la tua lingua"
+
+#: src/helpers/class-helper-excluded-type.php:42
+msgid "URL starts with"
+msgstr "L'URL comincia con"
+
+#: src/helpers/class-helper-excluded-type.php:44
+msgid "URL does not start with"
+msgstr "L'URL non inizia con"
+
+#: src/helpers/class-helper-excluded-type.php:46
+msgid "URL ends with"
+msgstr "L'URL finisce con"
+
+#: src/helpers/class-helper-excluded-type.php:48
+msgid "URL does not end with"
+msgstr "L'URL non finisce con"
+
+#: src/helpers/class-helper-excluded-type.php:50
+msgid "URL contains substring"
+msgstr "L'URL contiene la sotto-stringa"
+
+#: src/helpers/class-helper-excluded-type.php:52
+msgid "URL does not contain substring"
+msgstr "L'URL non contiene sottostringhe"
+
+#: src/helpers/class-helper-excluded-type.php:54
+msgid "URL is exactly"
+msgstr "L'URL è esattamente"
+
+#: src/helpers/class-helper-excluded-type.php:56
+msgid "URL is not exactly"
+msgstr "L'URL non è esattamente"
+
+#: src/helpers/class-helper-excluded-type.php:58
+msgid "URL matches regex"
+msgstr "L'URL corrisponde con la regex"
+
+#: src/helpers/class-helper-menu-options-weglot.php:36
+msgid "Hide the current language"
+msgstr "Nascondi la lingua corrente"
+
+#: src/helpers/class-helper-tabs-admin-weglot.php:46
 #: templates/admin/pages/tabs/status.php:11
 msgid "Status"
-msgstr ""
+msgstr "Stato"
 
-#: src/helpers/class-helper-tabs-admin-weglot.php:71
-#: templates/admin/pages/tabs/custom-urls.php:10
-msgid "Custom URLs"
-msgstr ""
+#: src/services/class-project-rules-service-weglot.php:94
+msgid "Give the \"id\" of the rule as weglot/get-translation-rules returns it."
+msgstr "Fornisci l'\"id\" della regola come restituito da weglot/get-translation-rules."
 
-#. Plugin Name of the plugin/theme
-#: src/widgets/class-widget-selector-weglot.php:16
-msgid "Weglot Translate"
-msgstr ""
+#: src/services/class-project-rules-service-weglot.php:109
+msgid "Give the code of a target language, e.g. es."
+msgstr "Inserisci il codice di una lingua di destinazione, ad es. es."
 
-#: src/widgets/class-widget-selector-weglot.php:18
+#: src/services/class-project-rules-service-weglot.php:112
+msgid "This is the source language of the Weglot project, not a target language."
+msgstr "Questa è la lingua di origine del progetto Weglot, non una lingua di destinazione."
+
+#: src/services/class-project-rules-service-weglot.php:124
+msgid "Weglot did not give the id of this language: nothing was changed. Retry later."
+msgstr "Weglot non ha fornito l'ID di questa lingua: nessuna modifica è stata apportata. Riprova più tardi."
+
+#: src/services/class-project-rules-service-weglot.php:143
+msgid "Visitors are redirected to this language when theirs is not available: choose another fallback with weglot/set-auto-switch first."
+msgstr "I visitatori vengono reindirizzati a questa lingua quando la loro non è disponibile: scegli prima un altro fallback con weglot/set-auto-switch."
+
+#: src/services/class-project-rules-service-weglot.php:313
+msgid "Give a path \"value\", a \"type\" and, if any, an \"exclusion_behavior\" among the listed ones."
+msgstr "Fornisci un \"value\" per il percorso, un \"type\" ed eventualmente un valore \"exclusion_behavior\" tra quelli elencati."
+
+#: src/services/class-project-rules-service-weglot.php:407
+msgid "The languages of an excluded path must be target languages of the Weglot project."
+msgstr "Le lingue di un percorso escluso devono essere lingue di destinazione del progetto Weglot."
+
+#: src/widgets/class-widget-selector-weglot.php:23
 msgid "Display Weglot selector in widget"
-msgstr ""
+msgstr "Visualizza il selettore Weglot nel widget"
 
-#: src/widgets/class-widget-selector-weglot.php:60
+#: src/widgets/class-widget-selector-weglot.php:68
 msgid "Title:"
 msgstr "Titolo:"
 
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/notices/no-configuration.php:16
+#. translators: %1$s: Plugin name. %2$s: Minimum PHP version (displayed with
+#. <code> tags). %3$s: Recommended PHP version (displayed with <code> tags).
+#. %4$s: Opening <a href> tag for the link to the official PHP website. %5$s:
+#. Closing </a> tag.
+#: templates/admin/notices/deprecated-phpversion.php:18
 #, php-format
-msgid ""
-"Weglot Translate is installed but not yet configured, you need to configure "
-"Weglot here : %1$sWeglot configuration page%2$s. The configuration takes "
-"only 1 minute! "
-msgstr ""
+msgid "%1$s has detected that your server is running a PHP version below %2$s. As of version 5.0.0, we no longer support PHP versions under %2$s. For optimal security and performance, please upgrade to PHP %3$s or higher. If you need assistance with upgrading, please contact your hosting provider or visit the %4$sofficial PHP website%5$s."
+msgstr "%1$s ha rilevato che sul tuo server è in esecuzione una versione PHP precedente alla %2$s. A partire dalla versione 5.0.0, non supportiamo più le versioni PHP precedenti alla %2$s. Per garantire sicurezza e prestazioni ottimali, consigliamo di aggiornare a PHP %3$s o a una superiore. Se hai bisogno di assistenza per l'aggiornamento, contatta il tuo provider di hosting o visita %4$sil sito web ufficiale di PHP%5$s."
 
-#. 1 HTML Tag, 2 HTML Tag
+#. translators: This is a URL. Only change it if your language has a localized
+#. version of the PHP website.
+#: templates/admin/notices/deprecated-phpversion.php:21
+msgid "https://www.php.net/"
+msgstr "https://www.php.net/"
+
+#. translators: 1 is a plugin name, 2 is Weglot version, 3 is current php
+#. version.
+#: templates/admin/notices/gtranslate-activate.php:17
+#: templates/admin/notices/polylang-activate.php:14
+#: templates/admin/notices/translatepress-activate.php:14
+#: templates/admin/notices/wpml-activate.php:14
+#, php-format
+msgid "%1$s %2$s."
+msgstr "%1$s %2$s."
+
+#: templates/admin/notices/gtranslate-activate.php:23
+msgid "Deactivate GTranslate plugin"
+msgstr "Disattiva il plugin GTranslate"
+
+#. translators: 1 HTML Tag, 2 HTML Tag
 #: templates/admin/notices/json-function.php:12
-msgid ""
-"Weglot Translate: You need to activate package php-json. If you need help, "
-"please contact your host or just ask us directly at support@weglot.com."
-msgstr ""
+msgid "Weglot Translate: You need to activate package php-json. If you need help, please contact your host or just ask us directly at support@weglot.com."
+msgstr "Weglot Translate: Devi attivare il pacchetto php-json. Se hai bisogno di aiuto, contatta il tuo host o chiedi direttamente a support@weglot.com."
 
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/notices/no-curl.php:12
-msgid ""
-"Weglot Translate: You need to activate cURL. If you need help, just ask us "
-"directly at support@weglot.com."
-msgstr ""
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/notices/limit-reach.php:12
+msgid "Words limit reached: You have reached the maximum number of translated words in your plan. Please upgrade your account to translate more words."
+msgstr "Limite di parole raggiunto: hai raggiunto il numero massimo di parole tradotte previsto per il tuo piano. Aggiorna il tuo account per tradurre più parole."
 
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/notices/rewrite-module.php:12
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/notices/no-configuration.php:17
 #, php-format
-msgid ""
-"Weglot Translate: You need to activate the mod_rewrite module. You can find "
-"more information here : %1$sUsing Permalinks%2$s. If you need help, just ask "
-"us directly at support@weglot.com."
-msgstr ""
+msgid "Weglot Translate is installed but not yet configured, you need to configure Weglot here : %1$sWeglot configuration page%2$s. The configuration takes only 1 minute! "
+msgstr "Weglot Translate è installato ma non ancora configurato. Lo puoi fare dalla %1$spagina di configurazione di Weglot%2$s. Ti serve solo 1 minuto!"
 
-#. 1 is a plugin name, 2 is Weglot version, 3 is current php version.
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/notices/no-curl.php:12
+msgid "Weglot Translate: You need to activate cURL. If you need help, just ask us directly at support@weglot.com."
+msgstr "Weglot Translate: Devi attivare cURL. Se hai bisogno di aiuto, mandaci direttamente un'email a support@weglot.com."
+
+#. translators: 1 is a plugin name, 2 is Weglot version, 3 is current php
+#. version.
 #: templates/admin/notices/php-min.php:12
 #, php-format
-msgid ""
-"%1$s  requires PHP %2$s minimum, your website is actually running version "
-"%3$s."
-msgstr ""
+msgid "%1$s  requires PHP %2$s minimum, your website is actually running version %3$s."
+msgstr "%1$s richiede PHP %2$s come requisito minimo, mentre il tuo sito web al momento usa la versione %3$s."
 
 #: templates/admin/notices/php-min.php:17
-msgid ""
-"If you are not able to upgrade, you can rollback to the previous version by "
-"using the button below."
-msgstr ""
+msgid "If you are not able to upgrade, you can rollback to the previous version by using the button below."
+msgstr "Se non riesci ad aggiornare, puoi tornare alla versione precedente usando il pulsante qui sotto."
 
 #: templates/admin/notices/php-min.php:22
-msgid "Re-install version 1.13.1"
-msgstr ""
+msgid "Re-install version 4.3.3"
+msgstr "Reinstalla la versione 1.13.1"
 
-#: templates/admin/pages/settings.php:59
-msgid "Love Weglot? Give us 5 stars on WordPress.org"
-msgstr ""
+#: templates/admin/notices/polylang-activate.php:20
+msgid "Deactivate Polylang plugin"
+msgstr "Disattiva il plugin Polylang"
 
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/pages/settings.php:64
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/notices/rewrite-module.php:12
 #, php-format
-msgid ""
-"If you need any help, you can contact us via email us at %1$ssupport@weglot."
-"com%2$s."
-msgstr ""
+msgid "Weglot Translate: You need to activate the mod_rewrite module. You can find more information here : %1$sUsing Permalinks%2$s. If you need help, just ask us directly at support@weglot.com."
+msgstr "Weglot Translate: devi attivare il modulo mod_rewrite. Puoi trovare maggiori informazioni qui: %1$sUsare i permalink%2$s. Se hai bisogno di aiuto, chiedicelo direttamente all'indirizzo support@weglot.com."
 
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/pages/settings.php:67
-#, php-format
-msgid "You can also check our %1$sFAQ%2$s."
-msgstr ""
+#: templates/admin/notices/translatepress-activate.php:20
+msgid "Deactivate TranslatePress plugin"
+msgstr "Disattiva il plugin TranslatePress"
 
-#: templates/admin/pages/settings.php:76
-msgid "Where are my translations?"
-msgstr ""
+#: templates/admin/notices/wpml-activate.php:20
+msgid "Deactivate WPML Multilingual CMS plugin"
+msgstr "Disattiva il plugin WPML Multilingual CMS"
+
+#: templates/admin/pages/settings.php:68
+#: templates/admin/pages/tabs/settings.php:47
+msgid "Main configuration"
+msgstr "Configurazione principale"
+
+#: templates/admin/pages/settings.php:69
+#: templates/admin/pages/tabs/appearance.php:294
+msgid "Language button position"
+msgstr "Posizione del pulsante della lingua"
+
+#: templates/admin/pages/settings.php:70
+msgid "Translation Exclusion"
+msgstr "Escludi dalla traduzione"
+
+#: templates/admin/pages/settings.php:71 templates/admin/v2/dashboard.php:154
+msgid "Other options"
+msgstr "Altre opzioni"
 
 #: templates/admin/pages/settings.php:78
-msgid "You can find all your translations in your Weglot account:"
-msgstr ""
+msgid "Where are my translations?"
+msgstr "Dove sono le mie traduzioni?"
 
 #: templates/admin/pages/settings.php:80
+msgid "You can find all your translations in your Weglot account:"
+msgstr "Puoi trovare tutte le tue traduzioni nel tuo account Weglot:"
+
+#: templates/admin/pages/settings.php:83
 msgid "Edit my translations"
-msgstr ""
+msgstr "Modifica le mie traduzioni"
 
-#: templates/admin/metaboxes/url-translate.php:13
-msgid ""
-"You must first create the page a first time before you can benefit from "
-"custom URLs"
-msgstr ""
+#: templates/admin/pages/settings.php:86
+msgid "When you edit your translations in Weglot, remember to clear your cache (if you have a cache plugin) to make sure you see the latest version of your page)"
+msgstr "Quando modifichi una traduzione in Weglot, ricorda di svuotare la cache (se usi un plugin di cache): in questo modo vedrai l'ultima versione della pagina."
 
-#: templates/admin/metaboxes/url-translate.php:54
-msgid "Edit"
-msgstr ""
+#: templates/admin/pages/settings.php:128
+msgid "Love Weglot? Give us 5 stars on WordPress.org"
+msgstr "Ti piace Weglot? Valutalo 5 stelle su WordPress.org"
 
-#: templates/admin/metaboxes/url-translate.php:56
-msgid "Ok"
-msgstr ""
-
-#: templates/admin/metaboxes/url-translate.php:58
-msgid "The permalink is not available."
-msgstr ""
-
-#: templates/admin/metaboxes/url-translate.php:60
-msgid "Reset custom url"
-msgstr ""
-
-#: src/actions/admin/class-customize-menu-weglot.php:114
-msgid "Weglot switcher"
-msgstr ""
-
-#: src/actions/admin/class-customize-menu-weglot.php:129
-msgid "Weglot Switcher"
-msgstr ""
-
-#: src/actions/admin/class-customize-menu-weglot.php:140
-msgid "Add to menu"
-msgstr ""
-
-#: src/actions/admin/class-metabox-url-translate-weglot.php:223
-msgid "Weglot URL Translate"
-msgstr ""
-
-#: src/actions/admin/class-pages-weglot.php:72
-msgid "Edit with visual editor"
-msgstr ""
-
-#: src/actions/admin/class-pages-weglot.php:84
-msgid "Weglot dashboard"
-msgstr ""
-
-#: src/actions/admin/class-pages-weglot.php:96
-msgid "Plugin settings"
-msgstr ""
-
-#: src/actions/front/class-front-menu-weglot.php:112
-msgid "Choose your language"
-msgstr ""
-
-#: templates/admin/pages/tabs/support.php:10
-#: templates/admin/pages/tabs/advanced.php:51
-msgid "[WooCommerce] : Prevent reload cart"
-msgstr ""
-
-#: templates/admin/pages/tabs/support.php:11
-#: templates/admin/pages/tabs/advanced.php:52
-msgid ""
-"You should only enable this option if you have translation errors on your "
-"cart widget."
-msgstr ""
-
-#: templates/admin/pages/tabs/support.php:18
-msgid "Options for support"
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:11
-msgid "API Key"
-msgstr "API Key"
-
-#: templates/admin/pages/tabs/settings.php:12
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/pages/settings.php:133
 #, php-format
-msgid "Log in to %1$sWeglot%2$s to get your API key."
-msgstr ""
+msgid "If you need any help, you can contact us via email us at %1$ssupport@weglot.com%2$s."
+msgstr "Se hai bisogno di aiuto, puoi contattarci via email a %1$ssupport@weglot.com%2$s."
 
-#: templates/admin/pages/tabs/settings.php:16
-msgid "Original language"
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:21
-msgid "Destination languages"
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:22
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/pages/settings.php:136
 #, php-format
-msgid ""
-"Choose languages you want to translate into. Supported languages can be "
-"found %1$shere%2$s."
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:34
-msgid "Main configuration"
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:57
-msgid "If you don't have an account, you can create one in 20 seconds !"
-msgstr ""
-
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/pages/tabs/settings.php:133
-#, php-format
-msgid ""
-"On the free plan, you can choose one language and use a maximum of 2000 "
-"words. If you need more, please %1$supgrade your plan%2$s."
-msgstr ""
-
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/pages/tabs/settings.php:140
-#, php-format
-msgid ""
-"On the Starter plan, you can choose one language. If you need more, please "
-"%1$supgrade your plan%2$s."
-msgstr ""
-
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/pages/tabs/settings.php:147
-#, php-format
-msgid ""
-"On the Business plan, you can choose 3 languages. If you need more, "
-"please %1$supgrade your plan%2$s."
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:162
-msgid "Close"
-msgstr "Chiuso"
-
-#: templates/admin/pages/tabs/settings.php:163
-msgid "Well done! Your website is now multilingual."
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:164
-msgid ""
-"Go on your website, there is a language switcher bottom right. Try it :)"
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:166
-msgid "Go on my front page."
-msgstr ""
-
-#: templates/admin/pages/tabs/settings.php:168
-msgid ""
-"Next step, customize the language button as you want and manually edit your "
-"translations directly in your Weglot account."
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:42
-msgid "Home URL"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:46
-msgid "Site URL"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:50
-msgid "Weglot version"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:54
-msgid "WordPress version"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:58
-msgid "Is multisite"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:64
-msgid "WordPress Debug mode"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:72
-msgid "Permalink Structure"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:76
-msgid "Language"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:85
-msgid "Server environment"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:90
-msgid "Server info"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:94
-msgid "PHP Version"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:100
-msgid "We need a minimum PHP version : 5.4."
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:106
-msgid "Module mod_rewrite"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:117
-msgid "Weglot environment"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:122
-msgid "Original Language"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:126
-msgid "Destination Language"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:134
-msgid "Exclude URLs"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:146
-msgid "Empty"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:152
-msgid "Exclude Blocks"
-msgstr ""
-
-#: templates/admin/pages/tabs/status.php:159
-msgid "Custom URLS"
-msgstr ""
+msgid "You can also check our %1$sFAQ%2$s."
+msgstr "Puoi anche dare un'occhiata alle nostre %1$sFAQ%2$s."
 
 #: templates/admin/pages/tabs/advanced.php:16
 msgid "Exclusion URL"
-msgstr ""
+msgstr "Esclusione dell'URL"
 
 #: templates/admin/pages/tabs/advanced.php:17
-msgid ""
-"Add URL that you want to exclude from translations. You can use regular "
-"expression to match multiple URLs. "
-msgstr ""
+msgid "Add URL that you want to exclude from translations. You can use regular expression to match multiple URLs. "
+msgstr "Aggiungi l'URL che vuoi escludere dalle traduzioni. Puoi usare un'espressione regolare per far corrispondere più URL. "
 
 #: templates/admin/pages/tabs/advanced.php:21
 msgid "Exclusion Blocks"
-msgstr ""
+msgstr "Blocchi di esclusione"
 
 #: templates/admin/pages/tabs/advanced.php:22
-msgid ""
-"Enter the CSS selector of blocks you don't want to translate (like a sidebar,"
-" a menu, a paragraph etc..."
-msgstr ""
+msgid "Enter the CSS selector of blocks you don't want to translate (like a sidebar, a menu, a paragraph, etc...)"
+msgstr "Inserisci il selettore CSS dei blocchi che non vuoi tradurre (come una barra laterale, un menu, un paragrafo, ecc...)"
 
 #: templates/admin/pages/tabs/advanced.php:26
 msgid "Auto redirection"
-msgstr ""
+msgstr "Redirezione automatica"
 
 #: templates/admin/pages/tabs/advanced.php:27
 msgid "Check if you want to redirect users based on their browser language."
-msgstr ""
+msgstr "Seleziona se vuoi reindirizzare gli utenti in base alla lingua del loro browser."
 
 #: templates/admin/pages/tabs/advanced.php:31
 msgid "Translate email"
-msgstr ""
+msgstr "Traduci l'email"
 
 #: templates/admin/pages/tabs/advanced.php:32
 msgid "Check to translate all emails who use function wp_mail"
-msgstr ""
+msgstr "Spunta per tradurre tutte le email che usano la funzione wp_mail"
 
 #: templates/admin/pages/tabs/advanced.php:36
 msgid "Translate AMP"
-msgstr ""
+msgstr "Traduci AMP"
 
 #: templates/admin/pages/tabs/advanced.php:37
 msgid "Translate AMP page"
-msgstr ""
+msgstr "Traduci la pagina AMP"
 
 #: templates/admin/pages/tabs/advanced.php:41
 msgid "Search WordPress"
-msgstr ""
+msgstr "Cerca in WordPress"
 
 #: templates/admin/pages/tabs/advanced.php:42
 msgid "Allow your users to search in the language they use."
-msgstr ""
+msgstr "Permetti ai tuoi utenti di cercare nella lingua che usano."
 
 #: templates/admin/pages/tabs/advanced.php:46
 msgid "Private mode"
-msgstr ""
+msgstr "Modalità privata"
 
 #: templates/admin/pages/tabs/advanced.php:47
 msgid "Check if your only want admin users to see the translations"
-msgstr ""
+msgstr "Controlla se vuoi che solo gli utenti admin vedano le traduzioni"
 
-#: templates/admin/pages/tabs/advanced.php:67
+#: templates/admin/pages/tabs/advanced.php:51
+#: templates/admin/pages/tabs/support.php:10
+msgid "[WooCommerce] : Prevent reload cart"
+msgstr "[WooCommerce]: evita di ricaricare il carrello"
+
+#: templates/admin/pages/tabs/advanced.php:52
+#: templates/admin/pages/tabs/support.php:11
+msgid "You should only enable this option if you have translation errors on your cart widget."
+msgstr "Dovresti abilitare questa opzione solo se hai errori di traduzione nel widget del carrello."
+
+#: templates/admin/pages/tabs/advanced.php:56
+msgid "Page views tracking (beta)"
+msgstr "Monitoraggio delle visualizzazioni di pagina (beta)"
+
+#: templates/admin/pages/tabs/advanced.php:57
+msgid "You can enable tracking of page views. This will save the country and browser language of visitors."
+msgstr "Puoi attivare il monitoraggio delle visualizzazioni di pagina In questo modo verranno salvati il Paese e la lingua del browser dei visitatori."
+
+#: templates/admin/pages/tabs/advanced.php:63
 msgid "Translation Exclusion (Optional)"
-msgstr ""
+msgstr "Esclusione della traduzione (opzionale)"
 
-#: templates/admin/pages/tabs/advanced.php:69
-msgid ""
-"By default, every page is translated. You can exclude parts of a page or a "
-"full page here."
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:65
+msgid "By default, every page is translated. You can exclude parts of a page or a full page here."
+msgstr "In modo predefinito, ogni pagina viene tradotta. Puoi escludere parti di una pagina o pagine intere qui."
 
-#: templates/admin/pages/tabs/advanced.php:119
-msgid "Add an URL to exclude"
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:77
+msgid "Manage URL to exclude"
+msgstr "Gestisci gli URL da escludere"
 
-#: templates/admin/pages/tabs/advanced.php:151
-msgid "Add a block to exclude"
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:90
+msgid "Manage block to exclude"
+msgstr "Gestisci il blocco da escludere"
 
-#: templates/admin/pages/tabs/advanced.php:157
+#: templates/admin/pages/tabs/advanced.php:98
 msgid "Other options (Optional)"
-msgstr ""
+msgstr "Altre opzioni (opzionale)"
 
-#. 1 Local name language
-#: templates/admin/pages/tabs/advanced.php:264
-#, php-format
-msgid "Make \"%s\" a private language"
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:181
+msgid "When you enable page views tracking, Weglot plugin will send statistics about your visitors' browser language and country. You can then view this data in your Weglot account, for example your visitors' most common country or most common language. Note that these statistics are completely anonymous."
+msgstr "Quando si attiva il monitoraggio delle visualizzazioni di pagina, il plugin Weglot invia statistiche sulla lingua e sul paese del browser dei visitatori. È quindi possibile visualizzare questi dati nel proprio account Weglot, per esempio il paese o la lingua più comune dei visitatori. Queste statistiche sono completamente anonime."
 
-#: templates/admin/pages/tabs/custom-urls.php:21
-msgid "All customs URLs was reseted."
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:187
+#: templates/admin/v2/dashboard.php:206
+msgid "Reset Configuration"
+msgstr "Ripristina configurazione"
 
-#: templates/admin/pages/tabs/custom-urls.php:37
-msgid "Lang : "
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:189
+#: templates/admin/v2/dashboard.php:207
+msgid "If you want to restart the onboarding process, you can reset all Weglot plugin settings stored in your WordPress database. This will not affect your Weglot project or translations."
+msgstr "Se vuoi ripetere la procedura di configurazione iniziale, puoi ripristinare tutte le impostazioni del plugin Weglot memorizzate nel database di WordPress. Il tuo progetto Weglot e le relative traduzioni rimarranno invariati."
 
-#: templates/admin/pages/tabs/custom-urls.php:41
-msgid "Base URL :"
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:195
+msgid "Reset Weglot Options"
+msgstr "Ripristina le opzioni di Weglot"
 
-#: templates/admin/pages/tabs/custom-urls.php:44
-msgid "Custom URL :"
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:210
+#: templates/admin/v2/dashboard.php:222
+msgid "Do you want to reset all Weglot settings and restart the onboarding? Your Weglot project will not be affected."
+msgstr "Vuoi ripristinare tutte le impostazioni di Weglot e ripetere la procedura di configurazione iniziale? Il tuo progetto Weglot rimarrà invariato."
 
-#: templates/admin/pages/tabs/custom-urls.php:101
-msgid "Reset all Weglot custom URLs"
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:211
+#: templates/admin/v2/dashboard.php:223
+msgid "Reset Settings"
+msgstr "Ripristina impostazioni"
 
-#: templates/admin/pages/tabs/custom-urls.php:105
-msgid "No custom URL found."
-msgstr ""
+#: templates/admin/pages/tabs/advanced.php:213
+msgid "This will clear the plugin configuration from your WordPress database. Your Weglot project and translations will remain intact."
+msgstr "Questa operazione eliminerà la configurazione del plugin dal database di WordPress. Il tuo progetto Weglot e le relative traduzioni rimarranno invariati."
 
-#: templates/admin/pages/tabs/custom-urls.php:115
-msgid "Are you sure to reset all custom URLs?"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:12
+#: templates/admin/pages/tabs/appearance.php:13
 msgid "Type of flags"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:17
-msgid "Is fullname"
-msgstr ""
+msgstr "Tipo di bandiera "
 
 #: templates/admin/pages/tabs/appearance.php:18
-msgid ""
-"Check if you want the name of the language. Don't check if you want the "
-"language code."
-msgstr ""
+msgid "Is fullname"
+msgstr "È il nome completo"
 
-#: templates/admin/pages/tabs/appearance.php:22
-msgid "With name"
-msgstr ""
+#: templates/admin/pages/tabs/appearance.php:19
+msgid "Check if you want the name of the language. Don't check if you want the language code."
+msgstr "Seleziona se vuoi visualizzare il nome della lingua. Non selezionare se vuoi il codice della lingua."
 
 #: templates/admin/pages/tabs/appearance.php:23
-msgid "Check if you want to display the name of languages."
-msgstr ""
+msgid "With name"
+msgstr "Con nome"
 
-#: templates/admin/pages/tabs/appearance.php:27
-msgid "Is dropdown"
-msgstr ""
+#: templates/admin/pages/tabs/appearance.php:24
+msgid "Check if you want to display the name of languages."
+msgstr "Seleziona se vuoi visualizzare il nome della lingua."
 
 #: templates/admin/pages/tabs/appearance.php:28
-msgid "Check if you want the button to be a dropdown box."
-msgstr ""
+msgid "Is dropdown"
+msgstr "È il menu a discesa"
 
-#: templates/admin/pages/tabs/appearance.php:32
-msgid "With flags"
-msgstr ""
+#: templates/admin/pages/tabs/appearance.php:29
+msgid "Check if you want the button to be a dropdown box."
+msgstr "Seleziona se vuoi che i il pulsante sia una casella a tendina."
 
 #: templates/admin/pages/tabs/appearance.php:33
-msgid "Check if you want flags in the language button."
-msgstr ""
+msgid "With flags"
+msgstr "Con le bandiere"
 
-#: templates/admin/pages/tabs/appearance.php:37
-msgid "Override CSS"
-msgstr ""
+#: templates/admin/pages/tabs/appearance.php:34
+msgid "Check if you want flags in the language button."
+msgstr "Seleziona se vuoi le bandiere nel pulsante della lingua."
 
 #: templates/admin/pages/tabs/appearance.php:38
+msgid "Override CSS"
+msgstr "Scavalca i CSS"
+
+#: templates/admin/pages/tabs/appearance.php:39
 msgid "Don't change it unless you want a specific style for your button."
-msgstr ""
+msgstr "Non cambiarli, a meno che tu non voglia uno stile specifico per il tuo pulsante."
 
-#: templates/admin/pages/tabs/appearance.php:51
+#: templates/admin/pages/tabs/appearance.php:46
+msgid "Custom position?"
+msgstr "Posizione personalizzata?"
+
+#: templates/admin/pages/tabs/appearance.php:47
+msgid "You can place the button anywhere in your site using our switcher editor in your Weglot Dashboard"
+msgstr "Puoi posizionare il pulsante in qualsiasi punto del sito usando il nostro editor del switcher nella bacheca di Weglot."
+
+#: templates/admin/pages/tabs/appearance.php:55
 msgid "Language button design"
-msgstr ""
+msgstr "Design del pulsante della lingua"
 
-#: templates/admin/pages/tabs/appearance.php:51
-#: templates/admin/pages/tabs/appearance.php:266
+#: templates/admin/pages/tabs/appearance.php:55
+#: templates/admin/pages/tabs/appearance.php:294
 msgid "(Optional)"
 msgstr "(Opzionale)"
 
-#: templates/admin/pages/tabs/appearance.php:59
+#: templates/admin/pages/tabs/appearance.php:60
+msgid "We have detected the usage of the switcher Editor feature. As a result, please be aware that the following options will be available for switcher added in menu, widget or in source code."
+msgstr "Abbiamo rilevato l'utilizzo della funzione switcher editor. Di conseguenza, le seguenti opzioni saranno disponibili per gli switcher aggiunti nei menu, nei widget o nel codice sorgente."
+
+#: templates/admin/pages/tabs/appearance.php:68
 msgid "Button preview"
-msgstr ""
+msgstr "Anteprima del pulsante"
 
-#: templates/admin/pages/tabs/appearance.php:115
+#: templates/admin/pages/tabs/appearance.php:124
 msgid "Rectangle mat"
-msgstr ""
+msgstr "Rettangolare opaca"
 
-#: templates/admin/pages/tabs/appearance.php:122
+#: templates/admin/pages/tabs/appearance.php:131
 msgid "Rectangle shiny"
-msgstr ""
+msgstr "Rettangolare lucida"
 
-#: templates/admin/pages/tabs/appearance.php:129
+#: templates/admin/pages/tabs/appearance.php:138
 msgid "Square"
 msgstr "Quadrata"
 
-#: templates/admin/pages/tabs/appearance.php:136
-msgid "Circle"
-msgstr "Cerchio"
-
-#: templates/admin/pages/tabs/appearance.php:139
-msgid "Change country flags"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:142
-msgid "Choose English flag:"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:143
-msgid "United Kingdom (default)"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:144
-msgid "United States"
-msgstr "United States"
-
 #: templates/admin/pages/tabs/appearance.php:145
+msgid "Circle"
+msgstr "Circolare"
+
+#: templates/admin/pages/tabs/appearance.php:148
+msgid "Change country flags"
+msgstr "Cambia la bandiera della nazione"
+
+#: templates/admin/pages/tabs/appearance.php:154
+msgid "Choose English flag:"
+msgstr "Scegli la bandiera inglese:"
+
+#: templates/admin/pages/tabs/appearance.php:155
+msgid "United Kingdom (default)"
+msgstr "Regno Unito (predefinito)"
+
+#: templates/admin/pages/tabs/appearance.php:156
+msgid "United States"
+msgstr "Stati Uniti"
+
+#: templates/admin/pages/tabs/appearance.php:157
 msgid "Australia"
 msgstr "Australia"
 
-#: templates/admin/pages/tabs/appearance.php:146
-#: templates/admin/pages/tabs/appearance.php:183
+#: templates/admin/pages/tabs/appearance.php:158
+#: templates/admin/pages/tabs/appearance.php:190
 msgid "Canada"
 msgstr "Canada"
 
-#: templates/admin/pages/tabs/appearance.php:147
+#: templates/admin/pages/tabs/appearance.php:159
 msgid "New Zealand"
-msgstr "New Zealand"
+msgstr "Nuova Zelanda"
 
-#: templates/admin/pages/tabs/appearance.php:148
+#: templates/admin/pages/tabs/appearance.php:160
 msgid "Jamaica"
-msgstr "Jamaica"
+msgstr "Giamaica"
 
-#: templates/admin/pages/tabs/appearance.php:149
+#: templates/admin/pages/tabs/appearance.php:161
 msgid "Ireland"
 msgstr "Irlanda"
 
-#: templates/admin/pages/tabs/appearance.php:152
+#: templates/admin/pages/tabs/appearance.php:164
 msgid "Choose Spanish flag:"
-msgstr ""
+msgstr "Scegli la bandiera spagnola:"
 
-#: templates/admin/pages/tabs/appearance.php:153
+#: templates/admin/pages/tabs/appearance.php:165
 msgid "Spain (default)"
-msgstr ""
+msgstr "Spagna (predefinito)"
 
-#: templates/admin/pages/tabs/appearance.php:154
+#: templates/admin/pages/tabs/appearance.php:166
 msgid "Mexico"
-msgstr "Mexico"
+msgstr "Messico"
 
-#: templates/admin/pages/tabs/appearance.php:155
+#: templates/admin/pages/tabs/appearance.php:167
 msgid "Argentina"
 msgstr "Argentina"
 
-#: templates/admin/pages/tabs/appearance.php:156
+#: templates/admin/pages/tabs/appearance.php:168
 msgid "Colombia"
 msgstr "Colombia"
 
-#: templates/admin/pages/tabs/appearance.php:157
+#: templates/admin/pages/tabs/appearance.php:169
 msgid "Peru"
-msgstr "Peru"
+msgstr "Perù"
 
-#: templates/admin/pages/tabs/appearance.php:158
+#: templates/admin/pages/tabs/appearance.php:170
 msgid "Bolivia"
 msgstr "Bolivia"
 
-#: templates/admin/pages/tabs/appearance.php:159
+#: templates/admin/pages/tabs/appearance.php:171
 msgid "Uruguay"
 msgstr "Uruguay"
 
-#: templates/admin/pages/tabs/appearance.php:160
+#: templates/admin/pages/tabs/appearance.php:172
 msgid "Venezuela"
 msgstr "Venezuela"
 
-#: templates/admin/pages/tabs/appearance.php:161
+#: templates/admin/pages/tabs/appearance.php:173
 msgid "Chile"
-msgstr "Chile"
+msgstr "Cile"
 
-#: templates/admin/pages/tabs/appearance.php:162
+#: templates/admin/pages/tabs/appearance.php:174
 msgid "Ecuador"
 msgstr "Ecuador"
 
-#: templates/admin/pages/tabs/appearance.php:163
+#: templates/admin/pages/tabs/appearance.php:175
 msgid "Guatemala"
 msgstr "Guatemala"
 
-#: templates/admin/pages/tabs/appearance.php:164
+#: templates/admin/pages/tabs/appearance.php:176
 msgid "Cuba"
 msgstr "Cuba"
 
-#: templates/admin/pages/tabs/appearance.php:165
+#: templates/admin/pages/tabs/appearance.php:177
 msgid "Dominican Republic"
-msgstr "Dominican Republic"
+msgstr "Repubblica Domenicana"
 
-#: templates/admin/pages/tabs/appearance.php:166
+#: templates/admin/pages/tabs/appearance.php:178
 msgid "Honduras"
 msgstr "Honduras"
 
-#: templates/admin/pages/tabs/appearance.php:167
+#: templates/admin/pages/tabs/appearance.php:179
 msgid "Paraguay"
 msgstr "Paraguay"
 
-#: templates/admin/pages/tabs/appearance.php:168
+#: templates/admin/pages/tabs/appearance.php:180
 msgid "El Salvador"
 msgstr "El Salvador"
 
-#: templates/admin/pages/tabs/appearance.php:169
+#: templates/admin/pages/tabs/appearance.php:181
 msgid "Nicaragua"
 msgstr "Nicaragua"
 
-#: templates/admin/pages/tabs/appearance.php:170
+#: templates/admin/pages/tabs/appearance.php:182
 msgid "Costa Rica"
 msgstr "Costa Rica"
 
-#: templates/admin/pages/tabs/appearance.php:171
+#: templates/admin/pages/tabs/appearance.php:183
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
 
-#: templates/admin/pages/tabs/appearance.php:172
+#: templates/admin/pages/tabs/appearance.php:184
 msgid "Panama"
 msgstr "Panama"
 
-#: templates/admin/pages/tabs/appearance.php:175
-msgid "Choose Portuguese flag:"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:176
-msgid "Brazil (default)"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:177
-msgid "Portugal"
-msgstr "Portugal"
-
-#: templates/admin/pages/tabs/appearance.php:180
+#: templates/admin/pages/tabs/appearance.php:187
 msgid "Choose French flag:"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:181
-msgid "France (default)"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:182
-msgid "Belgium"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:184
-msgid "Switzerland"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:185
-msgid "Luxemburg"
-msgstr ""
+msgstr "Scegli la bandiera per il francese:"
 
 #: templates/admin/pages/tabs/appearance.php:188
-msgid "Choose Arabic flag:"
-msgstr ""
+msgid "France (default)"
+msgstr "Francia (predefinito)"
 
 #: templates/admin/pages/tabs/appearance.php:189
-msgid "Saudi Arabia (default)"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:190
-msgid "Algeria"
-msgstr ""
+msgid "Belgium"
+msgstr "Belgio"
 
 #: templates/admin/pages/tabs/appearance.php:191
-msgid "Egypt"
-msgstr ""
+msgid "Switzerland"
+msgstr "Svizzera"
 
 #: templates/admin/pages/tabs/appearance.php:192
-msgid "Iraq"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:193
-msgid "Jordan"
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:194
-msgid "Kuwait"
-msgstr ""
+msgid "Luxemburg"
+msgstr "Lussemburgo"
 
 #: templates/admin/pages/tabs/appearance.php:195
-msgid "Lebanon"
-msgstr ""
+msgid "Choose Arabic flag:"
+msgstr "Scegli la bandiera per l'arabo:"
 
 #: templates/admin/pages/tabs/appearance.php:196
-msgid "Libya"
-msgstr ""
+msgid "Saudi Arabia (default)"
+msgstr "Arabia Saudita (predefinito)"
 
 #: templates/admin/pages/tabs/appearance.php:197
-msgid "Morocco"
-msgstr ""
+msgid "Algeria"
+msgstr "Algeria"
 
 #: templates/admin/pages/tabs/appearance.php:198
-msgid "Oman"
-msgstr ""
+msgid "Egypt"
+msgstr "Egitto"
 
 #: templates/admin/pages/tabs/appearance.php:199
-msgid "Qatar"
-msgstr ""
+msgid "Iraq"
+msgstr "Iraq"
 
 #: templates/admin/pages/tabs/appearance.php:200
-msgid "Syria"
-msgstr ""
+msgid "Jordan"
+msgstr "Giordania"
 
 #: templates/admin/pages/tabs/appearance.php:201
-msgid "Tunisia"
-msgstr ""
+msgid "Kuwait"
+msgstr "Kuwait"
 
 #: templates/admin/pages/tabs/appearance.php:202
-msgid "United Arab Emirates"
-msgstr ""
+msgid "Lebanon"
+msgstr "Libano"
 
 #: templates/admin/pages/tabs/appearance.php:203
-msgid "Yemen"
-msgstr ""
+msgid "Libya"
+msgstr "Libia"
+
+#: templates/admin/pages/tabs/appearance.php:204
+msgid "Morocco"
+msgstr "Marocco"
 
 #: templates/admin/pages/tabs/appearance.php:205
+msgid "Oman"
+msgstr "Oman"
+
+#: templates/admin/pages/tabs/appearance.php:206
+msgid "Qatar"
+msgstr "Qatar"
+
+#: templates/admin/pages/tabs/appearance.php:207
+msgid "Syria"
+msgstr "Siria"
+
+#: templates/admin/pages/tabs/appearance.php:208
+msgid "Tunisia"
+msgstr "Tunisia"
+
+#: templates/admin/pages/tabs/appearance.php:209
+msgid "United Arab Emirates"
+msgstr "Emirati Arabi Uniti"
+
+#: templates/admin/pages/tabs/appearance.php:210
+msgid "Yemen"
+msgstr "Yemen"
+
+#: templates/admin/pages/tabs/appearance.php:213
+msgid "Choose Simplified Chinese flag:"
+msgstr "Scegli la bandiera per il cinese semplificato:"
+
+#: templates/admin/pages/tabs/appearance.php:214
+msgid "China (default)"
+msgstr "Cina (predefinito)"
+
+#: templates/admin/pages/tabs/appearance.php:215
+msgid "Taiwan"
+msgstr "Taiwan"
+
+#: templates/admin/pages/tabs/appearance.php:216
+#: templates/admin/pages/tabs/appearance.php:222
+msgid "Hong Kong"
+msgstr "Hong Kong"
+
+#: templates/admin/pages/tabs/appearance.php:219
+msgid "Choose Traditional Chinese flag:"
+msgstr "Scegli la bandiera per il cinese tradizionale:"
+
+#: templates/admin/pages/tabs/appearance.php:220
+msgid "Taiwan (default)"
+msgstr "Taiwan (predefinito)"
+
+#: templates/admin/pages/tabs/appearance.php:221
+msgid "China"
+msgstr "Cina"
+
+#: templates/admin/pages/tabs/appearance.php:225
+msgid "Choose Portuguese flag:"
+msgstr "Scegli la bandiera portoghese:"
+
+#: templates/admin/pages/tabs/appearance.php:226
+msgid "Portugal (default)"
+msgstr "Portogallo (predefinito)"
+
+#: templates/admin/pages/tabs/appearance.php:227
+msgid "Brazil"
+msgstr "Brasile"
+
+#: templates/admin/pages/tabs/appearance.php:229
 msgid "If you want to use a different flag, just ask us."
-msgstr ""
+msgstr "Se vuoi usare una bandiera diversa, devi solo chiederlo."
 
-#: templates/admin/pages/tabs/appearance.php:266
-msgid "Language button position"
-msgstr ""
+#: templates/admin/pages/tabs/appearance.php:298
+msgid "Where will the language button be on my website? By default, bottom right."
+msgstr "Dove apparirà il pulsante della lingua sul mio sito? Predefinito, in basso a destra."
 
-#: templates/admin/pages/tabs/appearance.php:270
-msgid ""
-"Where will the language button be on my website? By default, bottom right."
-msgstr ""
-
-#: templates/admin/pages/tabs/appearance.php:277
+#: templates/admin/pages/tabs/appearance.php:305
 msgid "In menu (Weglot translate V1) ?"
-msgstr ""
+msgstr "Nel menu (Weglot Translate V1) ?"
 
-#. 1 HTML Tag, 2 HTML Tag
-#: templates/admin/pages/tabs/appearance.php:292
-msgid ""
-"Warning, this feature will be depreciated. We strongly advise you to uncheck "
-"the option and use and use the functionality: \"In menu\"."
-msgstr ""
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/pages/tabs/appearance.php:321
+msgid "Warning, this feature will be depreciated. We strongly advise you to uncheck the option and use and use the functionality: \"In menu\"."
+msgstr "Attenzione, questa funzionalità presto sarà obsoleta. Ti raccomandiamo di deselezionare l'opzione e usare la funzionalità: \"Nel menu\"."
 
-#: templates/admin/pages/tabs/appearance.php:300
+#: templates/admin/pages/tabs/appearance.php:330
 msgid "In menu?"
-msgstr ""
+msgstr "Nel menu?"
 
-#: templates/admin/pages/tabs/appearance.php:302
+#. translators: %1$s and %2$s are opening and closing anchor tags linking to
+#. the Menus admin page.
+#: templates/admin/pages/tabs/appearance.php:334
 #, php-format
-msgid ""
-"You can place the button in a menu area. Go to %1$sAppearance → Menus%2$s "
-"and drag and drop the Weglot Translate Custom link where you want."
-msgstr ""
+msgid "You can place the button in a menu area. Go to %1$sAppearance → Menus%2$s and drag and drop the Weglot Translate Custom link where you want."
+msgstr "Puoi posizionare il pulsante in un'area del menu. Vai su %1$sAspetto → Menus%2$s e trascina dove vuoi il link personalizzato di Weglot Translate."
 
-#: templates/admin/pages/tabs/appearance.php:306
+#: templates/admin/pages/tabs/appearance.php:338
 msgid "As a widget?"
-msgstr ""
+msgstr "Come un widget?"
 
-#: templates/admin/pages/tabs/appearance.php:308
+#. translators: %1$s and %2$s are opening and closing anchor tags linking to
+#. the Widgets admin page.
+#: templates/admin/pages/tabs/appearance.php:342
 #, php-format
-msgid ""
-"You can place the button in a widget area. Go to %1$sAppearance → "
-"Widgets%2$s and drag and drop the Weglot Translate widget where you want."
-msgstr ""
+msgid "You can place the button in a widget area. Go to %1$sAppearance → Widgets%2$s and drag and drop the Weglot Translate widget where you want."
+msgstr "Puoi inserire il pulsante in un'area widget. Vai a %1$sAspetto → Widget%2$s e trascina il widget Weglot Translate dove lo vuoi."
 
-#: templates/admin/pages/tabs/appearance.php:312
+#: templates/admin/pages/tabs/appearance.php:346
 msgid "With a shortcode?"
-msgstr ""
+msgstr "Con uno shortcode?"
 
-#: templates/admin/pages/tabs/appearance.php:314
-msgid ""
-"You can use the Weglot shortcode [weglot_switcher] wherever you want to "
-"place the button."
-msgstr ""
+#: templates/admin/pages/tabs/appearance.php:348
+msgid "You can use the Weglot shortcode [weglot_switcher] wherever you want to place the button."
+msgstr "Puoi usare lo shortcode di Weglot [weglot_switcher] in qualsiasi posto tu voglia posizionare il pulsante. "
 
-#: templates/admin/pages/tabs/appearance.php:318
+#: templates/admin/pages/tabs/appearance.php:352
 msgid "In the source code?"
-msgstr ""
+msgstr "Nel codice sorgente?"
 
-#: templates/admin/pages/tabs/appearance.php:320
-msgid ""
-"You can add the code &lt;div id=&quot;weglot_here&quot;&gt;&lt;/div&gt; "
-"wherever you want in the source code of your HTML page. The button will "
-"appear at this place."
-msgstr ""
+#: templates/admin/pages/tabs/appearance.php:354
+msgid "You can add the code &lt;div id=&quot;weglot_here&quot;&gt;&lt;/div&gt; wherever you want in the source code of your HTML page. The button will appear at this place."
+msgstr "Puoi aggiungere il codice &lt;div id=&quot;weglot_here&quot;&gt;&lt;/div&gt; ovunque tu voglia nel codice sorgente della tua pagina HTML. Il pulsante apparirà in quella posizione. "
 
-#. Description of the plugin/theme
-msgid ""
-"Translate your website into multiple languages in minutes without doing any "
-"coding. Fully SEO compatible."
-msgstr ""
+#: templates/admin/pages/tabs/appearance.php:369
+msgid "Use switcher editor"
+msgstr "Usa l'editor del switcher"
 
-#. URI of the plugin
-msgid "http://wordpress.org/plugins/weglot/"
-msgstr ""
+#: templates/admin/pages/tabs/settings.php:21
+#: templates/admin/v2/dashboard.php:28
+msgid "API Key"
+msgstr "API Key"
 
-#. Author of the plugin
-msgid "Weglot Translate team"
-msgstr ""
+#. translators: %1$s and %2$s are opening and closing anchor tags linking to
+#. the Weglot signup page.
+#: templates/admin/pages/tabs/settings.php:23
+#, php-format
+msgid "Log in to %1$sWeglot%2$s to get your API key."
+msgstr "Accedi a %1$sWeglot%2$s per avere la tua chiave API."
 
-#. Author URI of the plugin
-msgid "https://weglot.com/"
-msgstr ""
+#: templates/admin/pages/tabs/settings.php:27 templates/admin/v2/home.php:37
+msgid "Original language"
+msgstr "Lingua originale"
+
+#: templates/admin/pages/tabs/settings.php:32
+msgid "Destination languages"
+msgstr "Lingue di destinazione"
+
+#. translators: %1$s and %2$s are opening and closing anchor tags linking to
+#. the supported languages documentation.
+#: templates/admin/pages/tabs/settings.php:34
+#, php-format
+msgid "Choose languages you want to translate into. Supported languages can be found %1$shere%2$s."
+msgstr "Scegli le lingue in cui vuoi tradurre. Le lingue supportate si trovano %1$squi%2$s."
+
+#: templates/admin/pages/tabs/settings.php:71
+msgid "Defined by the WEGLOT_API_KEY_PRIVATE constant in your server configuration. It is never stored in the database and cannot be edited here."
+msgstr "Definito dalla costante WEGLOT_API_KEY_PRIVATE nella configurazione del server. Non viene mai memorizzato nel database e non può essere modificato da questa schermata."
+
+#: templates/admin/pages/tabs/settings.php:72
+msgid "Only the last 4 characters are shown."
+msgstr "Vengono visualizzati solo gli ultimi 4 caratteri."
+
+#: templates/admin/pages/tabs/settings.php:78
+msgid "If you don't have an account, you can create one in 20 seconds !"
+msgstr "Se non hai un account, puoi crearne uno in 20 secondi!"
+
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/pages/tabs/settings.php:174
+#, php-format
+msgid "On the free plan, you can choose one language and use a maximum of 2000 words. If you need more, please %1$supgrade your plan%2$s."
+msgstr "Nel piano gratuito, puoi scegliere una lingua e usare un massimo di 2000 parole. Se hai bisogno di qualcosa in più, %1$saggiorna il tuo piano%2$s."
+
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/pages/tabs/settings.php:181
+#, php-format
+msgid "On the Starter plan, you can choose one language. If you need more, please %1$supgrade your plan%2$s."
+msgstr "Con il piano Starter puoi scegliere una lingua. Se hai bisogno di più lingue, %1$saggiorna il tuo piano%2$s."
+
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/pages/tabs/settings.php:188
+#, php-format
+msgid "On the Business plan, you can choose 3 languages. If you need more, please %1$supgrade your plan%2$s."
+msgstr "Con il piano Business puoi scegliere 3 lingue. Se hai bisogno di più lingue, %1$saggiorna il tuo piano%2$s."
+
+#. translators: 1 HTML Tag, 2 HTML Tag
+#: templates/admin/pages/tabs/settings.php:195
+#, php-format
+msgid "On the Pro plan, you can choose 5 languages. If you need more, please %1$supgrade your plan%2$s."
+msgstr "Con il piano Pro puoi scegliere 5 lingue. Se hai bisogno di più lingue, %1$saggiorna il tuo piano%2$s."
+
+#: templates/admin/pages/tabs/settings.php:210
+msgid "Close"
+msgstr "Chiuso"
+
+#: templates/admin/pages/tabs/settings.php:211
+msgid "Well done! Your website is now multilingual."
+msgstr "Ben fatto! Ora il tuo sito è multilingue."
+
+#: templates/admin/pages/tabs/settings.php:212
+msgid "Go on your website, there is a language switcher bottom right. Try it :)"
+msgstr "Vai sul tuo sito, c'è un pulsante per cambiare le lingue in basso a destra. Provalo :)"
+
+#: templates/admin/pages/tabs/settings.php:214
+msgid "Go on my front page."
+msgstr "Vai alla mia pagina iniziale."
+
+#: templates/admin/pages/tabs/settings.php:216
+msgid "Next step, customize the language button as you want and manually edit your translations directly in your Weglot account."
+msgstr "Il prossimo passo è la personalizzazione del pulsante della lingua e la modifica manuale delle traduzioni direttamente nel tuo account Weglot."
+
+#: templates/admin/pages/tabs/status.php:35
+msgid "Home URL"
+msgstr "URL della home"
+
+#: templates/admin/pages/tabs/status.php:39
+msgid "Site URL"
+msgstr "URL del sito"
+
+#: templates/admin/pages/tabs/status.php:43
+msgid "Weglot version"
+msgstr "Versione Weglot"
+
+#: templates/admin/pages/tabs/status.php:47
+msgid "WordPress version"
+msgstr "Versione WordPress"
+
+#: templates/admin/pages/tabs/status.php:51
+msgid "Is multisite"
+msgstr "È multisito"
+
+#: templates/admin/pages/tabs/status.php:57
+msgid "WordPress Debug mode"
+msgstr "Modalità di debug di WordPress"
+
+#: templates/admin/pages/tabs/status.php:65
+msgid "Permalink Structure"
+msgstr "Struttura dei permalink"
+
+#: templates/admin/pages/tabs/status.php:69
+msgid "Language"
+msgstr "Lingua"
+
+#: templates/admin/pages/tabs/status.php:78
+msgid "Server environment"
+msgstr "Ambiente del server"
+
+#: templates/admin/pages/tabs/status.php:83
+msgid "Server info"
+msgstr "Informazione del server"
+
+#: templates/admin/pages/tabs/status.php:87
+msgid "PHP Version"
+msgstr "Versione PHP"
+
+#: templates/admin/pages/tabs/status.php:93
+msgid "We need a minimum PHP version : 5.4."
+msgstr "La versione minima necessaria di PHP è la 5.4."
+
+#: templates/admin/pages/tabs/status.php:99
+msgid "Module mod_rewrite"
+msgstr "Modulo mod_rewrite"
+
+#: templates/admin/pages/tabs/status.php:110
+msgid "Weglot environment"
+msgstr "Ambiente Weglot"
+
+#: templates/admin/pages/tabs/status.php:115
+msgid "Original Language"
+msgstr "Lingua originale"
+
+#: templates/admin/pages/tabs/status.php:119
+msgid "Destination Language"
+msgstr "Lingua di destinazione"
+
+#: templates/admin/pages/tabs/status.php:127
+msgid "Exclude URLs"
+msgstr "Escludi gli URL"
+
+#: templates/admin/pages/tabs/status.php:140
+msgid "Empty"
+msgstr "Vuoto"
+
+#: templates/admin/pages/tabs/status.php:147
+msgid "Exclude Blocks"
+msgstr "Escludi blocchi"
+
+#: templates/admin/pages/tabs/status.php:154
+msgid "Custom URLS"
+msgstr "URL personalizzati"
+
+#: templates/admin/pages/tabs/support.php:18
+msgid "Options for support"
+msgstr "Opzioni per il supporto"
+
+#: templates/admin/v2/dashboard.php:25
+msgid "General"
+msgstr "Generale"
+
+#: templates/admin/v2/dashboard.php:36
+msgid "The API key is invalid. Please double check and try again."
+msgstr "La chiave API non è valida. Controlla di averla inserita correttamente e riprova."
+
+#. translators: %s: name of the PHP constant holding the API key.
+#: templates/admin/v2/dashboard.php:42 templates/admin/v2/settings.php:109
+#, php-format
+msgid "Defined by the %s constant in your server configuration. It is never stored in the database and cannot be edited here. Only the last 4 characters are shown."
+msgstr "Definito dalla costante %s nella configurazione del server. Non viene memorizzato nel database e non può essere modificato da questa schermata. Vengono visualizzati solo gli ultimi 4 caratteri."
+
+#: templates/admin/v2/dashboard.php:48
+msgid "Source language"
+msgstr "Lingua di partenza"
+
+#: templates/admin/v2/dashboard.php:65
+msgid "Target language"
+msgstr "Lingua di destinazione"
+
+#: templates/admin/v2/dashboard.php:90
+msgid "Want to make a change?"
+msgstr "Vuoi modificare qualcosa?"
+
+#: templates/admin/v2/dashboard.php:91
+msgid "Go to Weglot dashboard"
+msgstr "Vai alla dashboard di Weglot"
+
+#: templates/admin/v2/dashboard.php:94
+msgid "Language switcher"
+msgstr "Selettore di lingua"
+
+#: templates/admin/v2/dashboard.php:95
+msgid "The switcher is usually at the bottom right. Feel free to change it up whenever you want."
+msgstr "Il selettore di lingua si trova solitamente in basso a destra, ma puoi spostarlo quando vuoi."
+
+#: templates/admin/v2/dashboard.php:102
+msgid "In menu"
+msgstr "Nel menu"
+
+#: templates/admin/v2/dashboard.php:103
+msgid "Place the button in a menu area."
+msgstr "Inserisci il pulsante in un'area del menu."
+
+#: templates/admin/v2/dashboard.php:107 templates/admin/v2/dashboard.php:122
+msgid "How to use"
+msgstr "Istruzioni per l'uso"
+
+#: templates/admin/v2/dashboard.php:108
+msgid "Go to Menus"
+msgstr "Vai alla sezione Menu"
+
+#: templates/admin/v2/dashboard.php:116
+msgid "In widget"
+msgstr "Nel widget"
+
+#: templates/admin/v2/dashboard.php:117
+msgid "Add the button to a widget area."
+msgstr "Aggiungi il pulsante a un'area widget."
+
+#: templates/admin/v2/dashboard.php:123
+msgid "Go to Widget"
+msgstr "Vai alla sezione Widget"
+
+#: templates/admin/v2/dashboard.php:131
+msgid "With a shortcode"
+msgstr "Con uno shortcode"
+
+#. translators: %s: the language switcher shortcode.
+#: templates/admin/v2/dashboard.php:135
+#, php-format
+msgid "Use %s anywhere in your content."
+msgstr "Usa %s in qualsiasi punto dei tuoi contenuti."
+
+#: templates/admin/v2/dashboard.php:140
+msgid "Copy shortcode"
+msgstr "Copia shortcode"
+
+#: templates/admin/v2/dashboard.php:147
+msgid "In the source code"
+msgstr "Nel codice sorgente"
+
+#: templates/admin/v2/dashboard.php:148
+msgid "Add a code whenever in the source code of your HTML page."
+msgstr "Inserisci uno snippet di codice in qualsiasi punto del sorgente HTML della pagina."
+
+#: templates/admin/v2/dashboard.php:151
+msgid "Copy snippet"
+msgstr "Copia snippet"
+
+#: templates/admin/v2/dashboard.php:167
+msgid "Translate WordPress emails"
+msgstr "Traduci le email di WordPress"
+
+#: templates/admin/v2/dashboard.php:168
+msgid "Automatically translate all emails sent from your website."
+msgstr "Traduci automaticamente tutte le e-mail inviate dal tuo sito web."
+
+#: templates/admin/v2/dashboard.php:181
+msgid "Translate mobile-optimized pages (AMP)"
+msgstr "Traduci le pagine ottimizzate per i dispositivi mobili (AMP)"
+
+#: templates/admin/v2/dashboard.php:182
+msgid "Make sure your translated pages load fast and display correctly on mobile devices."
+msgstr "Assicurati che le pagine tradotte si carichino velocemente e vengano visualizzate correttamente sui dispositivi mobili."
+
+#: templates/admin/v2/dashboard.php:195
+msgid "Enable multilingual search"
+msgstr "Abilita la ricerca multilingue"
+
+#: templates/admin/v2/dashboard.php:196
+msgid "Let visitors search in any language and get corresponding results"
+msgstr "Consenti ai visitatori di effettuare ricerche in qualsiasi lingua e ottenere i risultati corrispondenti"
+
+#: templates/admin/v2/dashboard.php:200
+msgid "Cancel"
+msgstr "Annulla"
+
+#: templates/admin/v2/dashboard.php:201
+msgid "Save"
+msgstr "Salva"
+
+#: templates/admin/v2/home.php:41
+msgid "Target languages"
+msgstr "Lingue di destinazione"
+
+#: templates/admin/v2/home.php:45
+msgid "Total words"
+msgstr "Parole totali"
+
+#: templates/admin/v2/home.php:49
+msgid "Quick Links"
+msgstr "Collegamenti rapidi"
+
+#: templates/admin/v2/home.php:54
+msgid "Translation list"
+msgstr "Elenco delle traduzioni"
+
+#: templates/admin/v2/home.php:55
+msgid "Edit translations"
+msgstr "Modifica le traduzioni"
+
+#: templates/admin/v2/home.php:62
+msgid "Switcher Editor"
+msgstr "Editor del selettore di lingua"
+
+#: templates/admin/v2/home.php:63
+msgid "Customize your language switcher"
+msgstr "Personalizza il selettore di lingua"
+
+#: templates/admin/v2/home.php:70
+msgid "Language model"
+msgstr "Modello linguistico"
+
+#: templates/admin/v2/home.php:71
+msgid "Create your custom model for translations that match your brand voice."
+msgstr "Crea un modello personalizzato per ottenere traduzioni in linea con il tono di voce del tuo brand."
+
+#: templates/admin/v2/home.php:79
+msgid "Translation Exclusions"
+msgstr "Esclusioni dalla traduzione"
+
+#: templates/admin/v2/home.php:80
+msgid "Choose pages or blocks to exclude from translation"
+msgstr "Seleziona le pagine o i blocchi da escludere dalla traduzione"
+
+#: templates/admin/v2/home.php:102
+msgid "Congrats! Your website is now multilingual."
+msgstr "Congratulazioni! Ora il tuo sito web è multilingue."
+
+#: templates/admin/v2/home.php:103
+msgid "You can customize it and make other improvements like editing your translations in your Weglot Dashboard."
+msgstr "Puoi personalizzarlo e apportare altri miglioramenti, ad esempio modificando le traduzioni direttamente dalla dashboard di Weglot."
+
+#: templates/admin/v2/home.php:105
+msgid "Visit my multilingual website"
+msgstr "Visita il mio sito web multilingue"
+
+#: templates/admin/v2/section/sidebar.php:15
+msgid "Home"
+msgstr "Home"
+
+#: templates/admin/v2/section/sidebar.php:45
+msgid "Words used"
+msgstr "Parole utilizzate"
+
+#: templates/admin/v2/section/sidebar.php:46
+msgid "Upgrade"
+msgstr "Esegui l'upgrade"
+
+#: templates/admin/v2/section/sidebar.php:49
+msgid "Looking for assistance?"
+msgstr "Hai bisogno di assistenza?"
+
+#. translators: %s: support email address, shown on its own line.
+#: templates/admin/v2/section/sidebar.php:52
+#, php-format
+msgid "Ask our team at %s"
+msgstr "Contatta il nostro team all'indirizzo %s"
+
+#. translators: %s: link to the FAQ.
+#: templates/admin/v2/section/sidebar.php:56
+#, php-format
+msgid "or check out the %s"
+msgstr "oppure consulta le %s"
+
+#. translators: %s: link to the FAQ.
+#: templates/admin/v2/section/sidebar.php:56
+msgid "Weglot FAQ"
+msgstr "FAQ di Weglot"
+
+#. translators: %s: link to the FAQ.
+#: templates/admin/v2/section/sidebar.php:56
+msgid "FAQ"
+msgstr "FAQ"
+
+#: templates/admin/v2/settings.php:51
+msgid "Translate your website"
+msgstr "Traduci il tuo sito web"
+
+#: templates/admin/v2/settings.php:52
+msgid "Connect Weglot and make your website accessible to audiences around the world."
+msgstr "Connetti Weglot e rendi il tuo sito web accessibile a un pubblico internazionale."
+
+#: templates/admin/v2/settings.php:70
+msgid "New to Weglot?"
+msgstr "Prima volta su Weglot?"
+
+#: templates/admin/v2/settings.php:71
+msgid "Get your free key in 2 minutes"
+msgstr "Ottieni gratuitamente la tua chiave in 2 minuti"
+
+#: templates/admin/v2/settings.php:80
+msgid "Already have an API key?"
+msgstr "Hai già una chiave API?"
+
+#: templates/admin/v2/settings.php:80
+msgid "Activate Weglot immediately"
+msgstr "Attiva Weglot immediatamente"
+
+#: templates/admin/v2/settings.php:89 templates/admin/v2/settings.php:135
+msgid "Activate Weglot"
+msgstr "Attiva Weglot"
+
+#: templates/admin/v2/settings.php:90
+msgid "Enter your API key to get started"
+msgstr "Inserisci la tua chiave API per iniziare"
+
+#: templates/admin/v2/settings.php:95
+msgid "Weglot API key"
+msgstr "Chiave API Weglot"
+
+#: templates/admin/v2/settings.php:100
+msgid "Please enter your API Key"
+msgstr "Inserisci la tua chiave API"
+
+#: templates/admin/v2/settings.php:116
+msgid "Next step - Generate your first translations"
+msgstr "Prossimo passaggio: genera le tue prime traduzioni"
+
+#: templates/admin/v2/settings.php:120
+msgid "Browse your website"
+msgstr "Visita il tuo sito web"
+
+#: templates/admin/v2/settings.php:125
+msgid "Visit a few pages (home, products, blog...)"
+msgstr "Visita alcune pagine del sito (home page, prodotti, blog...)"
+
+#: templates/admin/v2/settings.php:130
+msgid "See your site translated instantly ✨."
+msgstr "Scopri subito il tuo sito in versione tradotta ✨."
+
+#: templates/admin/v2/settings.php:136
+msgid "Back"
+msgstr "Indietro"
+
+#. translators: 1: Required PHP version, 2: Current PHP version
+#: weglot.php:290
+#, php-format
+msgid "Weglot could not be activated because it requires PHP version %1$s or higher. Your current version is %2$s."
+msgstr "Non è stato possibile attivare Weglot perché richiede la versione %1$s di PHP o una più recente. Tu stai usando la versione %2$s."
+
+#: weglot.php:294
+msgid "Plugin Activation Error"
+msgstr "Errore nell'attivazione del plugin"
+
+#. translators: %s is the plugin name.
+#: weglot.php:374
+#, php-format
+msgid "%s Update Rollback"
+msgstr "Rollback dell'aggiornamento %s"

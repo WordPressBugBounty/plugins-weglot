@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'weglot/translate-wordpress',
-        'pretty_version' => '6.5.2',
-        'version' => '6.5.2.0',
-        'reference' => '5dc73316b0bd2828b5c49f132683a19fa02aa985',
+        'pretty_version' => '1.0.0+no-version-set',
+        'version' => '1.0.0.0',
+        'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -56,9 +56,9 @@
             'dev_requirement' => false,
         ),
         'weglot/translate-wordpress' => array(
-            'pretty_version' => '6.5.2',
-            'version' => '6.5.2.0',
-            'reference' => '5dc73316b0bd2828b5c49f132683a19fa02aa985',
+            'pretty_version' => '1.0.0+no-version-set',
+            'version' => '1.0.0.0',
+            'reference' => null,
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

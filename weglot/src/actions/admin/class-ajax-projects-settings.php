@@ -8,9 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WeglotWP\Models\Hooks_Interface_Weglot;
-use WeglotWP\Services\Option_Service_Weglot;
-use WeglotWP\Services\Version_Service_Weglot;
-use WeglotWP\Services\Webhook_Service_Weglot;
+use WeglotWP\Services\Project_Connection_Service_Weglot;
 
 /**
  * Ajax_Projects_Settings
@@ -18,23 +16,6 @@ use WeglotWP\Services\Webhook_Service_Weglot;
  * @since 3.0.0
  */
 class Ajax_Projects_Settings implements Hooks_Interface_Weglot {
-
-	/**
-	 * @var Option_Service_Weglot
-	 */
-	private $option_services;
-
-	/**
-	 * @var Version_Service_Weglot
-	 */
-	private $version_service_weglot;
-	/**
-	 * @since 3.0.0
-	 */
-	public function __construct() {
-		$this->option_services = weglot_get_service( Option_Service_Weglot::class );
-		$this->version_service_weglot = weglot_get_service( Version_Service_Weglot::class );
-	}
 
 	/**
 	 * @return void
@@ -69,45 +50,15 @@ class Ajax_Projects_Settings implements Hooks_Interface_Weglot {
 			wp_send_json_error( array( 'message' => 'API key is required' ) );
 		}
 
-		$api_key = sanitize_text_field( wp_unslash( $_POST['api_key'] ) ); //phpcs:ignore
-		$api_key = $this->option_services->resolve_submitted_api_key_private( $api_key );
+		$api_key  = sanitize_text_field( wp_unslash( $_POST['api_key'] ) ); //phpcs:ignore
+		$response = weglot_get_service( Project_Connection_Service_Weglot::class )->check_and_save_api_key( $api_key );
 
-		if ( $this->version_service_weglot->get_version_from_api_key_private( $api_key ) === 2 ) {
-			$response = $this->option_services->get_options_from_api_with_api_key( $api_key, true, true );
-		}else{
-			$response = $this->option_services->get_options_from_api_with_api_key( $api_key );
-		}
-
-		$success   = isset( $response['success'] ) && $response['success'] === true;
-		$has_error = isset( $response['result'] ) && is_array( $response['result'] ) && isset( $response['result']['error'] );
-
-		// get_options_from_api_with_api_key() adds the private key to the result; the screens
-		// never read it back, and it must not reach the browser.
-		if ( isset( $response['result'] ) && is_array( $response['result'] ) ) {
-			unset( $response['result']['api_key_private'] );
-		}
-
-		if ( ! $success || $has_error ) {
+		if ( is_wp_error( $response ) ) {
+			$error_data = $response->get_error_data();
 			wp_send_json_error( array(
-				'message'  => 'Failed to retrieve project settings',
-				'response' => $response,
+				'message'  => $response->get_error_message(),
+				'response' => is_array( $error_data ) && isset( $error_data['response'] ) ? $error_data['response'] : null,
 			) );
-		}
-
-		if ( $this->version_service_weglot->get_version_from_api_key_private( $api_key ) === 2 ) {
-			weglot_get_service( Webhook_Service_Weglot::class )->replace_webhook( $api_key );
-		}
-
-		$this->option_services->set_api_key_private( $api_key );
-
-		// Stored trimmed like Helper_API::get_api_domain() does: the reader returns the option
-		// as-is and concatenates it into request URLs.
-		if ( isset( $response['result']['api_domain'] ) && is_string( $response['result']['api_domain'] ) && '' !== trim( $response['result']['api_domain'] ) ) {
-			update_option( sprintf( '%s-%s', WEGLOT_SLUG, 'api_domain' ), trim( $response['result']['api_domain'] ) );
-		}
-
-		if ( isset( $response['result']['api_base_url'] ) && is_string( $response['result']['api_base_url'] ) && '' !== trim( $response['result']['api_base_url'] ) ) {
-			update_option( sprintf( '%s-%s', WEGLOT_SLUG, 'api_base_url' ), trim( $response['result']['api_base_url'] ) );
 		}
 
 		if ( isset( $response['result']['languages'] ) && is_array( $response['result']['languages'] ) && ! empty( $response['result']['languages'] ) ) {
